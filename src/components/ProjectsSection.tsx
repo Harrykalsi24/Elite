@@ -6,7 +6,7 @@ const GALLERY_ITEMS = [
   {
     id: 'commercial-warehouse',
     title: 'Commercial Warehouse Lighting & Fit-Out',
-    category: 'Commercial Contracting',
+    category: 'Commercial contracting',
     image: `${import.meta.env.BASE_URL}images/real/gmaps-warehouse.webp`,
     alt: 'Commercial warehouse electrical and high-bay lighting installation with Elite Electrical service van',
     span: 'lg:col-span-6 aspect-[4/3]',
@@ -14,7 +14,7 @@ const GALLERY_ITEMS = [
   {
     id: 'panel-installations',
     title: 'Breaker Panel & Smart Switch Integration',
-    category: 'Service & Distribution',
+    category: 'Service & distribution',
     image: `${import.meta.env.BASE_URL}images/real/gmaps-panel.webp`,
     alt: 'Installed Schneider electrical breaker panel with neat wiring and Levven smart switch controller',
     span: 'lg:col-span-6 aspect-[4/3]',
@@ -22,7 +22,7 @@ const GALLERY_ITEMS = [
   {
     id: 'kitchen-renovation',
     title: 'Custom Kitchen Rough-In & Pot Lights',
-    category: 'Residential Renovation',
+    category: 'Residential renovation',
     image: `${import.meta.env.BASE_URL}images/real/gmaps-kitchen.webp`,
     alt: 'Custom residential kitchen renovation electrical rough-in and ceiling pot lights',
     span: 'lg:col-span-4 aspect-[4/3]',
@@ -30,7 +30,7 @@ const GALLERY_ITEMS = [
   {
     id: 'cleanroom-lighting',
     title: 'Commercial Cleanroom LED Lighting',
-    category: 'Commercial Contracting',
+    category: 'Commercial contracting',
     image: `${import.meta.env.BASE_URL}images/real/gmaps-cleanroom.webp`,
     alt: 'Commercial cleanroom and laboratory space with recessed LED troffer lighting',
     span: 'lg:col-span-4 aspect-[4/3]',
@@ -38,7 +38,7 @@ const GALLERY_ITEMS = [
   {
     id: 'residential-living',
     title: 'Architectural Residential Lighting',
-    category: 'Interior & Lighting',
+    category: 'Interior & lighting',
     image: `${import.meta.env.BASE_URL}images/real/gmaps-living.webp`,
     alt: 'Finished modern living and dining space with recessed architectural lighting',
     span: 'lg:col-span-4 aspect-[4/3]',
@@ -56,12 +56,15 @@ function ProjectCard({ item }: { item: (typeof GALLERY_ITEMS)[number] }) {
         src={item.image}
         alt={item.alt}
         loading="lazy"
-        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        className="w-full h-full object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#101010]/75 via-[#101010]/15 to-transparent" />
+      <div
+        className="absolute inset-0 bg-gradient-to-t from-[#171717]/95 via-[#171717]/75 via-40% to-transparent"
+        aria-hidden="true"
+      />
       <figcaption className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 flex items-end justify-between gap-4">
         <div>
-          <span className="text-[11px] uppercase tracking-[0.14em] text-[#B18A4A] font-semibold">
+          <span className="text-xs font-medium text-[#D4B274]">
             {item.category}
           </span>
           <p className="mt-1 text-base sm:text-lg font-medium text-[#F5F2EC]">
@@ -84,15 +87,15 @@ export function ProjectsSection() {
       <div ref={sectionRef} className="max-w-[1440px] mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 border-b border-[#DCD7CE] items-end">
           <div className="lg:col-span-7">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B18A4A]">
-              Our Work
+            <span className="text-xs font-medium text-[#B18A4A]">
+              Our work
             </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-[-0.025em] leading-[1.12] text-[#101010]">
-              Precision across residential and commercial spaces.
+            <h2 className="mt-3 text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-[-0.025em] leading-[1.12] text-[#171717]">
+              Precision across residential and commercial spaces
             </h2>
           </div>
           <div className="lg:col-span-5 lg:text-right">
-            <p className="text-xs sm:text-sm text-[#171717]/65 max-w-md lg:ml-auto leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#525252] max-w-md lg:ml-auto leading-relaxed">
               Recent residential and commercial electrical installations completed by Elite Electrical across Airdrie and surrounding areas.
             </p>
           </div>

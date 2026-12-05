@@ -91,24 +91,24 @@ export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalP
 
   return (
     <div
-      className="modal-backdrop-enter fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#101010]/70 backdrop-blur-xs"
+      className="modal-backdrop-enter fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#101010]/75"
       role="dialog"
       aria-modal="true"
       aria-labelledby="quote-modal-title"
       onClick={handleResetAndClose}
     >
       <div
-        className="no-scrollbar modal-panel-enter w-full max-w-xl bg-[#FAF8F4] border border-[#DCD7CE] rounded-2xl p-5 sm:p-10 shadow-2xl max-h-[90vh] overflow-y-auto"
+        className="no-scrollbar modal-panel-enter w-full max-w-xl bg-[#FAF8F4] border border-[#DCD7CE] rounded-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 pb-6 border-b border-[#DCD7CE]">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B18A4A]">
-              Estimate Request
+            <span className="text-xs font-medium text-[#B18A4A]">
+              Estimate request
             </span>
             <h2
               id="quote-modal-title"
-              className="mt-1.5 text-2xl font-semibold tracking-tight text-[#101010]"
+              className="mt-2 text-2xl font-semibold text-[#171717]"
             >
               Request an electrical quote
             </h2>
@@ -117,9 +117,9 @@ export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalP
             type="button"
             onClick={handleResetAndClose}
             aria-label="Close quote modal"
-            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-md text-[#171717]/60 hover:text-[#101010] hover:bg-[#DCD7CE]/40 transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#737373] hover:text-[#171717] hover:bg-[#DCD7CE]/40 transition-colors cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" strokeWidth={1.5} />
           </button>
         </div>
 
@@ -128,9 +128,9 @@ export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalP
             {(errors.name || errors.phone) && (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 p-3.5 rounded-md bg-red-50 border border-red-200 text-red-800 text-sm"
+                className="flex items-start gap-2.5 p-3 rounded-lg bg-red-50 border border-red-200 text-red-800 text-sm"
               >
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.5} />
                 <span>Please review the highlighted fields before continuing.</span>
               </div>
             )}
@@ -139,9 +139,9 @@ export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalP
               <div>
                 <label
                   htmlFor="quote-name"
-                  className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#171717]/75 mb-1.5"
+                  className="block text-xs font-medium text-[#5e554a] mb-2"
                 >
-                  Your Name *
+                  Your name *
                 </label>
                 <input
                   id="quote-name"
@@ -153,23 +153,23 @@ export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalP
                     if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
                   }}
                   aria-invalid={Boolean(errors.name)}
-                  className={`w-full px-3.5 py-2.5 min-h-[44px] rounded-md bg-[#FFFFFF] border text-sm text-[#101010] focus:outline-none ${
+                  className={`w-full px-4 py-3 min-h-11 rounded-lg bg-[#FFFFFF] border text-sm text-[#171717] focus:outline-none ${
                     errors.name
                       ? 'border-red-500 focus:border-red-600'
                       : 'border-[#DCD7CE] focus:border-[#B18A4A]'
                   }`}
                 />
                 {errors.name && (
-                  <p className="mt-1.5 text-xs text-red-700">{errors.name}</p>
+                  <p className="mt-2 text-xs text-red-700">{errors.name}</p>
                 )}
               </div>
 
               <div>
                 <label
                   htmlFor="quote-phone"
-                  className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#171717]/75 mb-1.5"
+                  className="block text-xs font-medium text-[#5e554a] mb-2"
                 >
-                  Phone Number *
+                  Phone number *
                 </label>
                 <input
                   id="quote-phone"
@@ -181,21 +181,21 @@ export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalP
                     if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
                   }}
                   aria-invalid={Boolean(errors.phone)}
-                  className={`w-full px-3.5 py-2.5 min-h-[44px] rounded-md bg-[#FFFFFF] border text-sm text-[#101010] focus:outline-none ${
+                  className={`w-full px-4 py-3 min-h-11 rounded-lg bg-[#FFFFFF] border text-sm text-[#171717] tabular-nums focus:outline-none ${
                     errors.phone
                       ? 'border-red-500 focus:border-red-600'
                       : 'border-[#DCD7CE] focus:border-[#B18A4A]'
                   }`}
                 />
                 {errors.phone && (
-                  <p className="mt-1.5 text-xs text-red-700">{errors.phone}</p>
+                  <p className="mt-2 text-xs text-red-700">{errors.phone}</p>
                 )}
               </div>
             </div>
 
             <div>
-              <span className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#171717]/75 mb-1.5">
-                Property Type
+              <span className="block text-xs font-medium text-[#5e554a] mb-2">
+                Property type
               </span>
               <div className="grid grid-cols-2 gap-3">
                 {(['Residential', 'Commercial'] as const).map((type) => (
@@ -203,7 +203,7 @@ export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalP
                     key={type}
                     type="button"
                     onClick={() => setPropertyType(type)}
-                    className={`py-2.5 px-4 min-h-[44px] rounded-md text-sm font-medium border transition-colors cursor-pointer ${
+                    className={`py-3 px-4 min-h-11 rounded-lg text-sm font-medium border transition-colors cursor-pointer ${
                       propertyType === type
                         ? 'bg-[#171717] text-[#F5F2EC] border-[#171717]'
                         : 'bg-[#FFFFFF] text-[#171717] border-[#DCD7CE] hover:border-[#171717]/40'
@@ -218,17 +218,17 @@ export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalP
             <div>
               <label
                 htmlFor="quote-service"
-                className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#171717]/75 mb-1.5"
+                className="block text-xs font-medium text-[#5e554a] mb-2"
               >
-                Service Needed
+                Service needed
               </label>
               <select
                 id="quote-service"
                 value={service}
                 onChange={(e) => setService(e.target.value)}
-                className="w-full px-3.5 py-2.5 min-h-[44px] rounded-md bg-[#FFFFFF] border border-[#DCD7CE] text-sm text-[#101010] focus:outline-none focus:border-[#B18A4A]"
+                className="w-full px-4 py-3 min-h-11 rounded-lg bg-[#FFFFFF] border border-[#DCD7CE] text-sm text-[#171717] focus:outline-none focus:border-[#B18A4A]"
               >
-                <option value="">General Electrical Inquiry</option>
+                <option value="">General electrical inquiry</option>
                 {activeServices.map((s) => (
                   <option key={s.id} value={s.title}>
                     {s.title}
@@ -240,33 +240,33 @@ export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalP
             <div>
               <label
                 htmlFor="quote-details"
-                className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#171717]/75 mb-1.5"
+                className="block text-xs font-medium text-[#5e554a] mb-2"
               >
-                Project Details (Optional)
+                Project details (optional)
               </label>
               <textarea
                 id="quote-details"
                 rows={3}
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-md bg-[#FFFFFF] border border-[#DCD7CE] text-sm text-[#101010] focus:outline-none focus:border-[#B18A4A] resize-none"
+                className="w-full px-4 py-3 rounded-lg bg-[#FFFFFF] border border-[#DCD7CE] text-sm text-[#171717] focus:outline-none focus:border-[#B18A4A] resize-none"
               />
             </div>
 
             <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
               <a
                 href={BUSINESS.phoneHref}
-                className="inline-flex items-center gap-2 text-sm font-medium text-[#171717] hover:text-[#B18A4A] transition-colors min-h-[44px]"
+                className="inline-flex items-center gap-2 text-sm font-medium text-[#171717] hover:text-[#B18A4A] transition-colors min-h-11"
               >
-                <Phone className="w-4 h-4 text-[#B18A4A]" />
-                <span>Or call {BUSINESS.phone}</span>
+                <Phone className="w-4 h-4 text-[#B18A4A]" strokeWidth={1.5} />
+                <span className="tabular-nums">Or call {BUSINESS.phone}</span>
               </a>
 
               <button
                 type="submit"
-                className="btn-interactive px-6 py-3 min-h-[44px] rounded-md bg-[#B18A4A] text-[#101010] text-sm font-semibold hover:bg-[#9C773C] cursor-pointer"
+                className="btn-interactive px-6 py-3 min-h-11 rounded-lg bg-[#B18A4A] text-[#101010] text-sm font-semibold hover:bg-[#9C773C] cursor-pointer"
               >
-                Prepare Quote Summary
+                Prepare quote summary
               </button>
             </div>
           </form>
@@ -274,19 +274,19 @@ export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalP
           <div className="mt-6 space-y-5">
             <div
               role="status"
-              className="flex items-start gap-2.5 p-3.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm"
+              className="flex items-start gap-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm"
             >
-              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-700" />
+              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-700" strokeWidth={1.5} />
               <span>
-                Quote summary prepared. Call {BUSINESS.phone} directly or copy your summary below.
+                Quote summary prepared. Call <span className="tabular-nums">{BUSINESS.phone}</span> directly or copy your summary below.
               </span>
             </div>
 
             <div className="p-5 rounded-xl bg-[#FFFFFF] border border-[#DCD7CE]">
-              <p className="text-sm font-semibold text-[#101010]">
-                Project Summary
+              <p className="text-sm font-semibold text-[#171717]">
+                Project summary
               </p>
-              <pre className="mt-3 p-3.5 rounded-md bg-[#F5F2EC] border border-[#DCD7CE] text-xs text-[#171717] whitespace-pre-wrap font-sans leading-relaxed">
+              <pre className="mt-3 p-4 rounded-lg bg-[#F5F2EC] border border-[#DCD7CE] text-xs text-[#171717] whitespace-pre-wrap font-sans leading-relaxed tabular-nums">
                 {summaryText}
               </pre>
             </div>
@@ -305,26 +305,26 @@ export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalP
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <a
                 href={BUSINESS.phoneHref}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-md bg-[#171717] text-[#F5F2EC] text-sm font-medium hover:bg-[#101010] transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 min-h-11 rounded-lg bg-[#171717] text-[#F5F2EC] text-sm font-medium hover:bg-[#101010] transition-colors"
               >
-                <Phone className="w-4 h-4 text-[#B18A4A]" />
-                <span>Call {BUSINESS.phone}</span>
+                <Phone className="w-4 h-4 text-[#B18A4A]" strokeWidth={1.5} />
+                <span className="tabular-nums">Call {BUSINESS.phone}</span>
               </a>
 
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-md border border-[#DCD7CE] bg-[#FFFFFF] text-sm font-medium text-[#101010] hover:border-[#B18A4A] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-11 rounded-lg border border-[#DCD7CE] bg-[#FFFFFF] text-sm font-medium text-[#171717] hover:border-[#B18A4A] transition-colors cursor-pointer"
               >
                 {copied ? (
                   <>
-                    <Check className="w-4 h-4 text-[#B18A4A]" />
+                    <Check className="w-4 h-4 text-[#B18A4A]" strokeWidth={1.5} />
                     <span>Copied</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-4 h-4 text-[#171717]/70" />
-                    <span>Copy Summary</span>
+                    <Copy className="w-4 h-4 text-[#737373]" strokeWidth={1.5} />
+                    <span>Copy summary</span>
                   </>
                 )}
               </button>
@@ -332,7 +332,7 @@ export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalP
               <button
                 type="button"
                 onClick={() => setSubmitted(false)}
-                className="inline-flex items-center justify-center px-4 py-3 min-h-[44px] rounded-md text-sm font-medium text-[#171717]/75 hover:text-[#101010] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center px-4 py-3 min-h-11 rounded-lg text-sm font-medium text-[#5e554a] hover:text-[#171717] transition-colors cursor-pointer"
               >
                 Edit
               </button>

@@ -7,15 +7,20 @@ export function ReviewsSection() {
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B18A4A]">
-              Customer Reviews
+            <span className="text-xs font-medium text-[#B18A4A]">
+              Customer reviews
             </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#101010]">
-              Rated {BUSINESS.googleRating.score} out of {BUSINESS.googleRating.max} on Google.
+            <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-[#171717]">
+              Rated <span className="tabular-nums">{BUSINESS.googleRating.score}</span> out of{' '}
+              <span className="tabular-nums">{BUSINESS.googleRating.max}</span> on Google
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#171717]/75 max-w-xl">
-              {BUSINESS.name} holds a {BUSINESS.googleRating.score}/{BUSINESS.googleRating.max} rating across{' '}
-              {BUSINESS.googleRating.reviewCount} reviews on its current Google Business listing. Read verified client feedback directly on Google Maps.
+            <p className="mt-4 text-base leading-relaxed text-[#5e554a] max-w-xl">
+              {BUSINESS.name} holds a{' '}
+              <span className="tabular-nums">
+                {BUSINESS.googleRating.score}/{BUSINESS.googleRating.max}
+              </span>{' '}
+              rating across <span className="tabular-nums">{BUSINESS.googleRating.reviewCount}</span>{' '}
+              reviews on its current Google Business listing. Read verified client feedback directly on Google Maps.
             </p>
           </div>
 
@@ -23,10 +28,10 @@ export function ReviewsSection() {
             <div className="rounded-2xl border border-[#DCD7CE] bg-[#FAF8F4] p-8 sm:p-10">
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-baseline gap-2">
-                  <span className="font-serif text-5xl text-[#101010] leading-none">
+                  <span className="font-serif text-5xl text-[#171717] leading-none tabular-nums">
                     {BUSINESS.googleRating.score}
                   </span>
-                  <span className="text-sm font-medium text-[#171717]/60">
+                  <span className="text-sm font-medium text-[#737373] tabular-nums">
                     / {BUSINESS.googleRating.max}
                   </span>
                 </div>
@@ -35,13 +40,15 @@ export function ReviewsSection() {
                     <Star
                       key={i}
                       className="w-4 h-4 fill-[#B18A4A] text-[#B18A4A]"
+                      strokeWidth={1.5}
                     />
                   ))}
                 </div>
               </div>
 
-              <p className="mt-4 text-sm text-[#171717]/75">
-                Based on {BUSINESS.googleRating.reviewCount} reviews shown in the current Google Business listing.
+              <p className="mt-4 text-sm text-[#5e554a]">
+                Based on <span className="tabular-nums">{BUSINESS.googleRating.reviewCount}</span>{' '}
+                reviews shown in the current Google Business listing.
               </p>
 
               <div className="mt-6 pt-6 border-t border-[#DCD7CE]">
@@ -49,10 +56,10 @@ export function ReviewsSection() {
                   href={BUSINESS.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between w-full px-5 py-3.5 rounded-md bg-[#171717] text-[#F5F2EC] text-sm font-medium hover:bg-[#101010] transition-colors"
+                  className="inline-flex items-center justify-between w-full px-5 py-3 rounded-lg bg-[#171717] text-[#F5F2EC] text-sm font-medium hover:bg-[#101010] transition-colors"
                 >
-                  <span>Read Reviews on Google</span>
-                  <ArrowUpRight className="w-4 h-4 text-[#B18A4A]" />
+                  <span>Read reviews on Google</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#B18A4A]" strokeWidth={1.5} />
                 </a>
               </div>
             </div>

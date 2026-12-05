@@ -54,27 +54,23 @@ export function FaqSection({ onRequestQuote }: FaqSectionProps) {
           aria-expanded={isOpen}
           className="w-full py-6 flex items-center justify-between gap-6 text-left cursor-pointer group"
         >
-          <span className="text-lg font-medium text-[#101010] group-hover:text-[#B18A4A] transition-colors">
+          <span className="text-lg font-medium text-[#171717] group-hover:text-[#B18A4A] transition-colors">
             {faq.question}
           </span>
           <ChevronDown
-            className={`w-5 h-5 text-[#171717]/60 shrink-0 transition-transform duration-200 motion-reduce:transition-none ${
+            className={`w-4 h-4 text-[#737373] shrink-0 transition-transform duration-150 motion-reduce:transition-none ${
               isOpen ? 'rotate-180 text-[#B18A4A]' : ''
             }`}
-            strokeWidth={1.75}
+            strokeWidth={1.5}
           />
         </button>
-        <div
-          className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${
-            isOpen ? 'grid-rows-[1fr] opacity-100 pb-6' : 'grid-rows-[0fr] opacity-0'
-          }`}
-        >
-          <div className="overflow-hidden">
-            <p className="text-[15px] leading-relaxed text-[#171717]/75 pr-8">
+        {isOpen && (
+          <div className="pb-6 animate-[modalBackdropIn_160ms_cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none">
+            <p className="text-sm leading-relaxed text-[#5e554a] pr-8">
               {faq.answer}
             </p>
           </div>
-        </div>
+        )}
       </div>
     );
   };
@@ -84,29 +80,29 @@ export function FaqSection({ onRequestQuote }: FaqSectionProps) {
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B18A4A]">
+            <span className="text-xs font-medium text-[#B18A4A]">
               FAQs
             </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#101010]">
-              Common questions, answered clearly.
+            <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-[#171717]">
+              Common questions, answered clearly
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#171717]/72 max-w-md">
+            <p className="mt-4 text-base leading-relaxed text-[#5e554a] max-w-md">
               Have a specific question about your electrical project or scheduling? Reach out to discuss the details directly.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={onRequestQuote}
-                className="btn-interactive px-5 py-3 rounded-md bg-[#171717] text-[#F5F2EC] text-sm font-medium hover:bg-[#101010] cursor-pointer"
+                className="btn-interactive px-5 py-3 rounded-lg bg-[#171717] text-[#F5F2EC] text-sm font-medium hover:bg-[#101010] cursor-pointer"
               >
-                Request a Quote
+                Request a quote
               </button>
               <a
                 href={BUSINESS.phoneHref}
                 className="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-[#171717] hover:text-[#B18A4A] transition-colors"
               >
-                <Phone className="w-4 h-4 text-[#B18A4A]" />
-                <span>{BUSINESS.phone}</span>
+                <Phone className="w-4 h-4 text-[#B18A4A]" strokeWidth={1.5} />
+                <span className="tabular-nums">{BUSINESS.phone}</span>
               </a>
             </div>
           </div>

@@ -37,14 +37,14 @@ export function ProblemSolutionSection({ onRequestQuote }: ProblemSolutionSectio
       key={item.title}
       className="py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline"
     >
-      <span className="sm:col-span-2 font-serif text-xl text-[#B18A4A]">
-        0{idx + 1}
+      <span className="sm:col-span-2 text-lg font-medium tabular-nums text-[#B18A4A]">
+        {idx + 1}
       </span>
       <div className="sm:col-span-10">
-        <h3 className="text-lg font-semibold text-[#101010] tracking-tight">
+        <h3 className="text-lg font-semibold text-[#171717] tracking-tight">
           {item.title}
         </h3>
-        <p className="mt-2 text-[15px] leading-relaxed text-[#171717]/72">
+        <p className="mt-2 text-[15px] leading-relaxed text-[#525252]">
           {item.detail}
         </p>
       </div>
@@ -57,16 +57,13 @@ export function ProblemSolutionSection({ onRequestQuote }: ProblemSolutionSectio
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Sticky Editorial Column */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B18A4A]">
-              Our Approach
+            <span className="text-xs font-medium text-[#B18A4A]">
+              Our approach
             </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.025em] leading-[1.12] text-[#101010]">
-              When electrical work matters,{' '}
-              <span className="font-serif italic font-normal text-[#171717]">
-                details matter.
-              </span>
+            <h2 className="mt-3 text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.025em] leading-[1.12] text-[#171717]">
+              When electrical work matters, details matter
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-[#171717]/75">
+            <p className="mt-5 text-base leading-relaxed text-[#525252]">
               Electrical work sits behind the walls and inside the panels you rely on every day.{' '}
               {BUSINESS.shortName} focuses on clear communication, tidy workmanship, and practical solutions for properties across {BUSINESS.location.city} and nearby areas.
             </p>
@@ -84,10 +81,10 @@ export function ProblemSolutionSection({ onRequestQuote }: ProblemSolutionSectio
               <button
                 type="button"
                 onClick={onRequestQuote}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md bg-[#171717] text-[#F5F2EC] text-sm font-medium hover:bg-[#101010] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2.5 h-11 px-6 rounded-md bg-[#171717] text-[#F5F2EC] text-sm font-medium hover:bg-[#262626] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
               >
                 <span>Discuss Your Project</span>
-                <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
           </div>

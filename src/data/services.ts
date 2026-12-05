@@ -25,7 +25,7 @@ export interface ServiceItem {
 export const SERVICES: ServiceItem[] = [
   {
     id: 'residential-electrical-wiring',
-    number: '01',
+    number: '1',
     title: 'Residential Electrical & Wiring',
     scope: 'Residential',
     description:
@@ -38,7 +38,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'commercial-electrical',
-    number: '02',
+    number: '2',
     title: 'Commercial Electrical Contracting',
     scope: 'Commercial',
     description:
@@ -51,7 +51,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'electrical-panels-safety',
-    number: '03',
+    number: '3',
     title: 'Electrical Panels & Safety',
     scope: 'Residential & Commercial',
     description:
@@ -64,7 +64,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'ev-charger-power',
-    number: '04',
+    number: '4',
     title: 'EV Charger & Power Installation',
     scope: 'Residential & Commercial',
     description:
@@ -77,7 +77,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'lighting-security-surge',
-    number: '05',
+    number: '5',
     title: 'Lighting, Security & Surge Protection',
     scope: 'Residential & Commercial',
     description:

@@ -6,11 +6,19 @@
 
   --color-ivory: #F5F2EC;
   --color-ivory-light: #FAF8F4;
+  --color-surface-raised: #EDE8DF;
   --color-charcoal: #171717;
   --color-obsidian: #101010;
+  --color-text-primary: #171717;
+  --color-text-secondary: #524B42;
+  --color-text-muted: #6E665A;
   --color-gold: #B18A4A;
   --color-gold-hover: #9C773C;
   --color-border-warm: #DCD7CE;
+  --color-hairline-subtle: rgba(23, 23, 23, 0.06);
+  --color-hairline: rgba(23, 23, 23, 0.08);
+  --color-hairline-strong: rgba(23, 23, 23, 0.1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -49,11 +57,11 @@
   }
 }
 
-/* Hero entrance (< 700ms, transform + opacity only) */
+/* Hero entrance (<= 450ms, transform + opacity only) */
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -62,7 +70,7 @@
 }
 
 .reveal-fade-up {
-  animation: fadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeUp 420ms var(--ease-out) both;
 }
 
 .reveal-delay-1 {
@@ -95,20 +103,20 @@
 }
 
 .modal-backdrop-enter {
-  animation: modalBackdropIn 180ms ease-out both;
+  animation: modalBackdropIn 180ms var(--ease-out) both;
 }
 
 .modal-panel-enter {
-  animation: modalPanelIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: modalPanelIn 220ms var(--ease-out) both;
 }
 
 /* Interactive button & link micro-interactions (150-220ms) */
 .btn-interactive {
   transition:
-    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease;
+    transform 160ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
 }
 
 .btn-interactive:active:not(:disabled) {
@@ -129,7 +137,7 @@
   background-color: #B18A4A;
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 200ms var(--ease-out);
 }
 
 .link-underline:hover::after,
@@ -140,15 +148,15 @@
 /* Restrained scroll reveal (visible by default if JS fails) */
 .js-motion [data-reveal="pending"] {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(10px);
 }
 
 [data-reveal="visible"] {
   opacity: 1;
   transform: translateY(0);
   transition:
-    opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 420ms var(--ease-out),
+    transform 420ms var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {

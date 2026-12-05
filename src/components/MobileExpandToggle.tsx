@@ -19,22 +19,17 @@ export function MobileCollapsibleRegion({
   children,
 }: MobileCollapsibleRegionProps) {
   const desktopContents = breakpoint === 'lg' ? 'lg:contents' : 'md:contents';
-  const desktopPointer = breakpoint === 'lg' ? 'lg:pointer-events-auto' : 'md:pointer-events-auto';
 
   return (
     <div
       id={id}
-      className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${desktopContents} ${
+      className={`${
         expanded
-          ? 'grid-rows-[1fr] opacity-100'
-          : `grid-rows-[0fr] opacity-0 pointer-events-none ${desktopPointer}`
-      }`}
+          ? 'grid animate-[modalBackdropIn_160ms_cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none'
+          : 'hidden'
+      } grid-cols-1 ${gapClass} ${desktopContents}`}
     >
-      <div className={`overflow-hidden ${desktopContents}`}>
-        <div className={`grid grid-cols-1 ${gapClass} ${desktopContents}`}>
-          {children}
-        </div>
-      </div>
+      {children}
     </div>
   );
 }
@@ -63,14 +58,22 @@ export function MobileExpandButton({
         onClick={onToggle}
         aria-expanded={expanded}
         aria-controls={controlsId}
-        className="btn-interactive inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full border border-[#DCD7CE] bg-[#FAF8F4] text-sm font-medium text-[#171717] hover:border-[#B18A4A] hover:text-[#101010] cursor-pointer"
+        className="btn-interactive inline-flex items-center gap-2 px-5 py-3 min-h-11 rounded-lg border border-[#DCD7CE] bg-[#FAF8F4] text-sm font-medium text-[#171717] hover:border-[#B18A4A] hover:text-[#171717] cursor-pointer"
       >
-        <span>{expanded ? 'Show Less' : `View More (${hiddenCount})`}</span>
+        <span>
+          {expanded ? (
+            'Show less'
+          ) : (
+            <>
+              View more (<span className="tabular-nums">{hiddenCount}</span>)
+            </>
+          )}
+        </span>
         <ChevronDown
-          className={`w-4 h-4 text-[#B18A4A] transition-transform duration-200 motion-reduce:transition-none ${
+          className={`w-4 h-4 text-[#B18A4A] transition-transform duration-150 motion-reduce:transition-none ${
             expanded ? 'rotate-180' : ''
           }`}
-          strokeWidth={1.75}
+          strokeWidth={1.5}
         />
       </button>
     </div>

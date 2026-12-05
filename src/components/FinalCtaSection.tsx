@@ -11,13 +11,13 @@ export function FinalCtaSection({ onRequestQuote }: FinalCtaSectionProps) {
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-8">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B18A4A]">
-              Get in Touch
+            <span className="text-xs font-medium text-[#B18A4A]">
+              Get in touch
             </span>
-            <h2 className="mt-4 text-3xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.1] text-[#FFFFFF] max-w-2xl">
-              Let’s talk about your next electrical project.
+            <h2 className="mt-4 text-3xl sm:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-[#F5F2EC] max-w-2xl">
+              Let’s talk about your next electrical project
             </h2>
-            <p className="mt-5 text-base sm:text-lg text-[#F5F2EC]/72 max-w-xl leading-relaxed">
+            <p className="mt-5 text-base sm:text-lg text-[#AAA398] max-w-xl leading-relaxed">
               Get in touch with Elite Electrical and discuss your electrical requirements.
             </p>
           </div>
@@ -26,18 +26,18 @@ export function FinalCtaSection({ onRequestQuote }: FinalCtaSectionProps) {
             <button
               type="button"
               onClick={onRequestQuote}
-              className="btn-interactive w-full sm:w-auto lg:w-full max-w-xs inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-md bg-[#B18A4A] text-[#101010] text-sm font-semibold hover:bg-[#9C773C] cursor-pointer"
+              className="btn-interactive w-full sm:w-auto lg:w-full max-w-xs inline-flex items-center justify-center gap-2 px-7 py-4 rounded-lg bg-[#B18A4A] text-[#101010] text-sm font-semibold hover:bg-[#9C773C] cursor-pointer"
             >
-              <span>Request a Quote</span>
-              <ArrowRight className="w-4 h-4" strokeWidth={2} />
+              <span>Request a quote</span>
+              <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
             </button>
 
             <a
               href={BUSINESS.phoneHref}
-              className="btn-interactive w-full sm:w-auto lg:w-full max-w-xs inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-md border border-[#F5F2EC]/20 text-[#F5F2EC] text-sm font-medium hover:border-[#B18A4A] hover:text-[#B18A4A]"
+              className="btn-interactive w-full sm:w-auto lg:w-full max-w-xs inline-flex items-center justify-center gap-2 px-7 py-4 rounded-lg border border-[#F5F2EC]/20 text-[#F5F2EC] text-sm font-medium hover:border-[#B18A4A] hover:text-[#B18A4A]"
             >
-              <Phone className="w-4 h-4 text-[#B18A4A]" strokeWidth={1.75} />
-              <span>{BUSINESS.phone}</span>
+              <Phone className="w-4 h-4 text-[#B18A4A]" strokeWidth={1.5} />
+              <span className="tabular-nums">{BUSINESS.phone}</span>
             </a>
           </div>
         </div>

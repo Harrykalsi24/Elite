@@ -33,46 +33,54 @@ const INITIAL_MOBILE_COUNT = 3;
 
 function ServiceCard({
   service,
+  index,
   onRequestQuote,
 }: {
   service: ServiceItem;
+  index: number;
   onRequestQuote: (serviceTitle: string) => void;
 }) {
   const Icon = ICON_MAP[service.icon];
+  const colSpanClass =
+    index === 0
+      ? 'md:col-span-2 lg:col-span-3'
+      : index === 1
+        ? 'md:col-span-1 lg:col-span-3'
+        : 'md:col-span-1 lg:col-span-2';
 
   return (
-    <article className="group flex flex-col border-b border-[#DCD7CE] pb-8">
-      <div className="relative overflow-hidden rounded-xl aspect-square bg-[#171717]/5 border border-[#DCD7CE]">
+    <article className={`group flex flex-col border-b border-[#DCD7CE] pb-8 ${colSpanClass}`}>
+      <div className="relative overflow-hidden rounded-xl aspect-[4/3] bg-[#171717]/5 border border-[#DCD7CE]">
         <img
           src={service.image}
           alt={service.imageAlt}
           loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          className="w-full h-full object-cover"
         />
-        <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-md bg-[#FAF8F4]/92 backdrop-blur-sm border border-[#DCD7CE] text-[10px] font-medium tracking-[0.06em] uppercase text-[#171717]">
-          {service.scope}
-        </span>
       </div>
 
       <div className="mt-5 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <span className="font-serif text-base text-[#B18A4A]">
-            {service.number}
+          <span className="text-sm font-medium tabular-nums text-[#B18A4A]">
+            {index + 1}
           </span>
           <span className="w-4 h-px bg-[#DCD7CE]" aria-hidden="true" />
-          <Icon className="w-4 h-4 text-[#171717]/70" strokeWidth={1.6} />
+          <Icon className="w-4 h-4 text-[#6B665E]" strokeWidth={1.5} />
+          <span className="text-xs text-[#6B665E]">
+            {service.scope}
+          </span>
         </div>
       </div>
 
-      <h3 className="mt-2.5 text-xl font-semibold tracking-[-0.015em] text-[#101010]">
+      <h3 className="mt-3 text-xl font-semibold tracking-[-0.015em] text-[#171717]">
         {service.title}
       </h3>
 
-      <p className="mt-2 text-sm leading-relaxed text-[#171717]/75">
+      <p className="mt-2 text-sm leading-relaxed text-[#525252]">
         {service.description}
       </p>
 
-      <p className="mt-3 text-xs sm:text-sm text-[#171717]/90 font-medium border-l-2 border-[#B18A4A] pl-3">
+      <p className="mt-3 text-xs sm:text-sm text-[#171717] font-medium border-l-2 border-[#B18A4A] pl-3">
         {service.benefit}
       </p>
 
@@ -80,10 +88,13 @@ function ServiceCard({
         <button
           type="button"
           onClick={() => onRequestQuote(service.title)}
-          className="btn-interactive inline-flex items-center gap-2 text-sm font-semibold text-[#101010] hover:text-[#B18A4A] cursor-pointer"
+          className="btn-interactive inline-flex items-center gap-2 text-sm font-semibold text-[#171717] hover:text-[#B18A4A] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
         >
           <span>Request an estimate</span>
-          <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={1.75} />
+          <ArrowRight
+            className="w-4 h-4 transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
+            strokeWidth={1.5}
+          />
         </button>
       </div>
     </article>
@@ -103,26 +114,27 @@ export function ServicesSection({ onRequestQuote }: ServicesSectionProps) {
         {/* Editorial Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 border-b border-[#DCD7CE] items-end">
           <div className="lg:col-span-7">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B18A4A]">
-              Service Catalogue
+            <span className="text-xs font-medium text-[#B18A4A]">
+              Service catalogue
             </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-[-0.025em] leading-[1.12] text-[#101010]">
-              Comprehensive electrical solutions.
+            <h2 className="mt-3 text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-[-0.025em] leading-[1.12] text-[#171717]">
+              Residential, commercial, and panel work
             </h2>
           </div>
           <div className="lg:col-span-5 lg:text-right">
-            <p className="text-sm sm:text-base text-[#171717]/70 max-w-md lg:ml-auto leading-relaxed">
+            <p className="text-sm sm:text-base text-[#525252] max-w-md lg:ml-auto leading-relaxed">
               Structured residential and commercial electrical work across Airdrie and surrounding communities. Select any service below to request an estimate.
             </p>
           </div>
         </div>
 
-        {/* Editorial Three-Column Catalogue Grid */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-          {initialServices.map((service) => (
+        {/* Balanced 2+3 Architectural Catalogue Grid */}
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-x-8 gap-y-12">
+          {initialServices.map((service, idx) => (
             <ServiceCard
               key={service.id}
               service={service}
+              index={idx}
               onRequestQuote={onRequestQuote}
             />
           ))}
@@ -134,10 +146,11 @@ export function ServicesSection({ onRequestQuote }: ServicesSectionProps) {
               breakpoint="md"
               gapClass="gap-y-12"
             >
-              {extraServices.map((service) => (
+              {extraServices.map((service, idx) => (
                 <ServiceCard
                   key={service.id}
                   service={service}
+                  index={INITIAL_MOBILE_COUNT + idx}
                   onRequestQuote={onRequestQuote}
                 />
               ))}

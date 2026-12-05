@@ -73,7 +73,7 @@ export function ProblemSolutionSection({ onRequestQuote }: ProblemSolutionSectio
 
             <div className="mt-8 overflow-hidden rounded-2xl border border-[#DCD7CE] aspect-[4/3] bg-[#F5F2EC]">
               <img
-                src="/images/service-panel.jpg"
+                src={`${import.meta.env.BASE_URL}images/service-panel.jpg`}
                 alt="Cleanly organized electrical breaker panel installation"
                 loading="lazy"
                 className="w-full h-full object-cover"

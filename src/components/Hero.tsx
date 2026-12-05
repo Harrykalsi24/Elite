@@ -55,7 +55,7 @@ export function Hero({ onRequestQuote }: HeroProps) {
           {/* Right Photographic Panel */}
           <div className="lg:col-span-6 relative rounded-2xl overflow-hidden min-h-[400px] sm:min-h-[480px] lg:min-h-[560px] bg-[#171717] border border-[#DCD7CE]">
             <img
-              src="/images/hero-electrician.jpg"
+              src={`${import.meta.env.BASE_URL}images/hero-electrician.jpg`}
               alt="Electrician carefully completing a residential electrical panel installation"
               className="w-full h-full object-cover object-center"
               loading="eager"

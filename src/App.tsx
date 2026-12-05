@@ -14,8 +14,15 @@ import { ServicesSection } from './components/ServicesSection';
 import { TrustBar } from './components/TrustBar';
 import { BUSINESS } from './data/business';
 
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 function isHomePath(pathname: string) {
-  return pathname === '/' || pathname === '/index.html';
+  const normalized = pathname.replace(/\/$/, '') || '/';
+  return (
+    normalized === '/' ||
+    normalized === '/index.html' ||
+    (BASE_PATH !== '' && (normalized === BASE_PATH || normalized === `${BASE_PATH}/index.html`))
+  );
 }
 
 export function App() {
@@ -57,8 +64,8 @@ export function App() {
 
   const handleNavigateHome = (hash?: string) => {
     if (!isHomePath(window.location.pathname)) {
-      window.history.pushState({}, '', hash ? `/${hash}` : '/');
-      setPathname('/');
+      window.history.pushState({}, '', hash ? `${import.meta.env.BASE_URL}${hash}` : import.meta.env.BASE_URL);
+      setPathname(import.meta.env.BASE_URL);
     } else if (hash) {
       window.history.replaceState({}, '', hash);
     }

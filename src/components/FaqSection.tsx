@@ -58,14 +58,14 @@ export function FaqSection({ onRequestQuote }: FaqSectionProps) {
             {faq.question}
           </span>
           <ChevronDown
-            className={`w-5 h-5 text-[#171717]/60 shrink-0 transition-transform duration-300 ${
+            className={`w-5 h-5 text-[#171717]/60 shrink-0 transition-transform duration-200 motion-reduce:transition-none ${
               isOpen ? 'rotate-180 text-[#B18A4A]' : ''
             }`}
             strokeWidth={1.75}
           />
         </button>
         <div
-          className={`grid transition-all duration-300 ease-out ${
+          className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${
             isOpen ? 'grid-rows-[1fr] opacity-100 pb-6' : 'grid-rows-[0fr] opacity-0'
           }`}
         >
@@ -97,7 +97,7 @@ export function FaqSection({ onRequestQuote }: FaqSectionProps) {
               <button
                 type="button"
                 onClick={onRequestQuote}
-                className="px-5 py-3 rounded-md bg-[#171717] text-[#F5F2EC] text-sm font-medium hover:bg-[#101010] transition-colors cursor-pointer"
+                className="btn-interactive px-5 py-3 rounded-md bg-[#171717] text-[#F5F2EC] text-sm font-medium hover:bg-[#101010] cursor-pointer"
               >
                 Request a Quote
               </button>

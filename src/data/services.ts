@@ -31,7 +31,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       'Home installations, renovations, basement developments, troubleshooting, and dedicated circuits across Airdrie and surrounding communities.',
     benefit: 'Clean, dependable residential wiring built around how your home operates.',
-    image: `${import.meta.env.BASE_URL}images/service-residential.jpg`,
+    image: `${import.meta.env.BASE_URL}images/service-residential.webp`,
     imageAlt: 'Modern Canadian living room and kitchen with recessed residential lighting',
     icon: 'home',
     enabled: true,
@@ -44,7 +44,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       'Electrical contracting for retail units, offices, warehouses, and tenant improvements with organized conduit and distribution.',
     benefit: 'Practical coordination that keeps commercial spaces safe, compliant, and on schedule.',
-    image: `${import.meta.env.BASE_URL}images/service-commercial.jpg`,
+    image: `${import.meta.env.BASE_URL}images/service-commercial.webp`,
     imageAlt: 'Modern commercial interior with linear suspension lighting and neat conduit',
     icon: 'building',
     enabled: true,
@@ -57,7 +57,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       'Main service and breaker panel upgrades, code corrections, grounding, and electrical safety inspections for modern loads.',
     benefit: 'Organized, clearly labelled distribution with room for future capacity.',
-    image: `${import.meta.env.BASE_URL}images/service-surge.jpg`,
+    image: `${import.meta.env.BASE_URL}images/service-surge.webp`,
     imageAlt: 'Whole-home surge protection unit mounted neatly beside an electrical service panel',
     icon: 'cpu',
     enabled: true,
@@ -70,7 +70,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       'Dedicated Level 2 EV charger circuits, garage sub-panels, and heavy appliance power connections sized to your service capacity.',
     benefit: 'Reliable at-home or workplace charging without panel overload.',
-    image: `${import.meta.env.BASE_URL}images/service-ev.jpg`,
+    image: `${import.meta.env.BASE_URL}images/service-ev.webp`,
     imageAlt: 'Level 2 EV charger mounted cleanly in a modern residential garage',
     icon: 'zap',
     enabled: true,
@@ -83,7 +83,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       'Interior pot lights, architectural dimmers, alarm and camera rough-ins, and whole-home panel surge protection.',
     benefit: 'Balanced lighting, discreet security cabling, and protection for sensitive equipment.',
-    image: `${import.meta.env.BASE_URL}images/service-lighting.jpg`,
+    image: `${import.meta.env.BASE_URL}images/service-lighting.webp`,
     imageAlt: 'Modern brass and charcoal dimmer switch with warm recessed living room lighting',
     icon: 'lightbulb',
     enabled: true,

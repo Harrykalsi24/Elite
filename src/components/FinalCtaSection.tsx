@@ -26,7 +26,7 @@ export function FinalCtaSection({ onRequestQuote }: FinalCtaSectionProps) {
             <button
               type="button"
               onClick={onRequestQuote}
-              className="w-full sm:w-auto lg:w-full max-w-xs inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-md bg-[#B18A4A] text-[#101010] text-sm font-semibold hover:bg-[#9C773C] transition-colors cursor-pointer"
+              className="btn-interactive w-full sm:w-auto lg:w-full max-w-xs inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-md bg-[#B18A4A] text-[#101010] text-sm font-semibold hover:bg-[#9C773C] cursor-pointer"
             >
               <span>Request a Quote</span>
               <ArrowRight className="w-4 h-4" strokeWidth={2} />
@@ -34,7 +34,7 @@ export function FinalCtaSection({ onRequestQuote }: FinalCtaSectionProps) {
 
             <a
               href={BUSINESS.phoneHref}
-              className="w-full sm:w-auto lg:w-full max-w-xs inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-md border border-[#F5F2EC]/20 text-[#F5F2EC] text-sm font-medium hover:border-[#B18A4A] hover:text-[#B18A4A] transition-colors"
+              className="btn-interactive w-full sm:w-auto lg:w-full max-w-xs inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-md border border-[#F5F2EC]/20 text-[#F5F2EC] text-sm font-medium hover:border-[#B18A4A] hover:text-[#B18A4A]"
             >
               <Phone className="w-4 h-4 text-[#B18A4A]" strokeWidth={1.75} />
               <span>{BUSINESS.phone}</span>

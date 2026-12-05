@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 import { MobileCollapsibleRegion, MobileExpandButton } from './MobileExpandToggle';
 
 const GALLERY_ITEMS = [
@@ -6,7 +7,7 @@ const GALLERY_ITEMS = [
     id: 'commercial-warehouse',
     title: 'Commercial Warehouse Lighting & Fit-Out',
     category: 'Commercial Contracting',
-    image: `${import.meta.env.BASE_URL}images/real/gmaps-warehouse.jpg`,
+    image: `${import.meta.env.BASE_URL}images/real/gmaps-warehouse.webp`,
     alt: 'Commercial warehouse electrical and high-bay lighting installation with Elite Electrical service van',
     span: 'lg:col-span-6 aspect-[4/3]',
   },
@@ -14,7 +15,7 @@ const GALLERY_ITEMS = [
     id: 'panel-installations',
     title: 'Breaker Panel & Smart Switch Integration',
     category: 'Service & Distribution',
-    image: `${import.meta.env.BASE_URL}images/real/gmaps-panel.jpg`,
+    image: `${import.meta.env.BASE_URL}images/real/gmaps-panel.webp`,
     alt: 'Installed Schneider electrical breaker panel with neat wiring and Levven smart switch controller',
     span: 'lg:col-span-6 aspect-[4/3]',
   },
@@ -22,7 +23,7 @@ const GALLERY_ITEMS = [
     id: 'kitchen-renovation',
     title: 'Custom Kitchen Rough-In & Pot Lights',
     category: 'Residential Renovation',
-    image: `${import.meta.env.BASE_URL}images/real/gmaps-kitchen.jpg`,
+    image: `${import.meta.env.BASE_URL}images/real/gmaps-kitchen.webp`,
     alt: 'Custom residential kitchen renovation electrical rough-in and ceiling pot lights',
     span: 'lg:col-span-4 aspect-[4/3]',
   },
@@ -30,7 +31,7 @@ const GALLERY_ITEMS = [
     id: 'cleanroom-lighting',
     title: 'Commercial Cleanroom LED Lighting',
     category: 'Commercial Contracting',
-    image: `${import.meta.env.BASE_URL}images/real/gmaps-cleanroom.jpg`,
+    image: `${import.meta.env.BASE_URL}images/real/gmaps-cleanroom.webp`,
     alt: 'Commercial cleanroom and laboratory space with recessed LED troffer lighting',
     span: 'lg:col-span-4 aspect-[4/3]',
   },
@@ -38,7 +39,7 @@ const GALLERY_ITEMS = [
     id: 'residential-living',
     title: 'Architectural Residential Lighting',
     category: 'Interior & Lighting',
-    image: `${import.meta.env.BASE_URL}images/real/gmaps-living.jpg`,
+    image: `${import.meta.env.BASE_URL}images/real/gmaps-living.webp`,
     alt: 'Finished modern living and dining space with recessed architectural lighting',
     span: 'lg:col-span-4 aspect-[4/3]',
   },
@@ -74,12 +75,13 @@ function ProjectCard({ item }: { item: (typeof GALLERY_ITEMS)[number] }) {
 
 export function ProjectsSection() {
   const [expanded, setExpanded] = useState(false);
+  const sectionRef = useScrollReveal<HTMLDivElement>();
   const initialItems = GALLERY_ITEMS.slice(0, INITIAL_MOBILE_PROJECTS);
   const extraItems = GALLERY_ITEMS.slice(INITIAL_MOBILE_PROJECTS);
 
   return (
     <section id="projects" className="py-20 lg:py-28 bg-[#F5F2EC]">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <div ref={sectionRef} className="max-w-[1440px] mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 border-b border-[#DCD7CE] items-end">
           <div className="lg:col-span-7">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B18A4A]">

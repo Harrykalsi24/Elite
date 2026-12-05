@@ -65,7 +65,13 @@ export function App() {
   const handleNavigateHome = (hash?: string) => {
     if (!isHomePath(window.location.pathname)) {
       window.history.pushState({}, '', hash ? `${import.meta.env.BASE_URL}${hash}` : import.meta.env.BASE_URL);
-      setPathname(import.meta.env.BASE_URL);
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const docWithVT = document as Document & { startViewTransition?: (cb: () => void) => void };
+      if (!prefersReduced && typeof docWithVT.startViewTransition === 'function') {
+        docWithVT.startViewTransition(() => setPathname(import.meta.env.BASE_URL));
+      } else {
+        setPathname(import.meta.env.BASE_URL);
+      }
     } else if (hash) {
       window.history.replaceState({}, '', hash);
     }

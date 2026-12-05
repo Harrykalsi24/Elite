@@ -36,7 +36,7 @@ export function Hero({ onRequestQuote }: HeroProps) {
               <button
                 type="button"
                 onClick={onRequestQuote}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md bg-[#B18A4A] text-[#101010] text-sm font-semibold hover:bg-[#9C773C] transition-colors duration-200 cursor-pointer"
+                className="btn-interactive inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md bg-[#B18A4A] text-[#101010] text-sm font-semibold hover:bg-[#9C773C] cursor-pointer"
               >
                 <span>Request a Quote</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={2} />
@@ -44,7 +44,7 @@ export function Hero({ onRequestQuote }: HeroProps) {
 
               <a
                 href="#services"
-                className="inline-flex items-center gap-2 px-2 py-3 text-sm font-medium text-[#F5F2EC]/90 hover:text-[#B18A4A] transition-colors duration-200"
+                className="link-underline inline-flex items-center gap-2 px-2 py-2 text-sm font-medium text-[#F5F2EC]/90 hover:text-[#B18A4A] transition-colors duration-200"
               >
                 <span>Explore Services</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
@@ -53,9 +53,9 @@ export function Hero({ onRequestQuote }: HeroProps) {
           </div>
 
           {/* Right Photographic Panel */}
-          <div className="lg:col-span-6 relative rounded-2xl overflow-hidden min-h-[400px] sm:min-h-[480px] lg:min-h-[560px] bg-[#171717] border border-[#DCD7CE]">
+          <div className="lg:col-span-6 relative rounded-2xl overflow-hidden min-h-[400px] sm:min-h-[480px] lg:min-h-[560px] bg-[#171717] border border-[#DCD7CE] reveal-fade-up reveal-delay-1">
             <img
-              src={`${import.meta.env.BASE_URL}images/hero-electrician.jpg`}
+              src={`${import.meta.env.BASE_URL}images/hero-electrician.webp`}
               alt="Electrician carefully completing a residential electrical panel installation"
               className="w-full h-full object-cover object-center"
               loading="eager"
@@ -67,7 +67,7 @@ export function Hero({ onRequestQuote }: HeroProps) {
               href={BUSINESS.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group absolute bottom-5 right-5 left-5 sm:left-auto sm:w-[270px] bg-[#FAF8F4]/96 backdrop-blur-sm border border-[#DCD7CE] rounded-xl p-5 transition-transform duration-300 hover:-translate-y-0.5"
+              className="group absolute bottom-5 right-5 left-5 sm:left-auto sm:w-[270px] bg-[#FAF8F4]/96 backdrop-blur-sm border border-[#DCD7CE] rounded-xl p-5 transition-transform duration-200 hover:-translate-y-0.5 reveal-fade-up reveal-delay-2"
             >
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#171717]/60">

@@ -11,6 +11,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { SERVICES, type ServiceIconName, type ServiceItem } from '../data/services';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 import { MobileCollapsibleRegion, MobileExpandButton } from './MobileExpandToggle';
 
 interface ServicesSectionProps {
@@ -79,7 +80,7 @@ function ServiceCard({
         <button
           type="button"
           onClick={() => onRequestQuote(service.title)}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#101010] hover:text-[#B18A4A] transition-colors duration-200 cursor-pointer"
+          className="btn-interactive inline-flex items-center gap-2 text-sm font-semibold text-[#101010] hover:text-[#B18A4A] cursor-pointer"
         >
           <span>Request an estimate</span>
           <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={1.75} />
@@ -91,13 +92,14 @@ function ServiceCard({
 
 export function ServicesSection({ onRequestQuote }: ServicesSectionProps) {
   const [expanded, setExpanded] = useState(false);
+  const sectionRef = useScrollReveal<HTMLDivElement>();
   const activeServices = SERVICES.filter((service) => service.enabled);
   const initialServices = activeServices.slice(0, INITIAL_MOBILE_COUNT);
   const extraServices = activeServices.slice(INITIAL_MOBILE_COUNT);
 
   return (
     <section id="services" className="py-20 lg:py-28 bg-[#F5F2EC]">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <div ref={sectionRef} className="max-w-[1440px] mx-auto px-6 lg:px-12">
         {/* Editorial Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 border-b border-[#DCD7CE] items-end">
           <div className="lg:col-span-7">

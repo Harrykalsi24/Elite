@@ -91,14 +91,14 @@ export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalP
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#101010]/70 backdrop-blur-xs"
+      className="modal-backdrop-enter fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#101010]/70 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="quote-modal-title"
       onClick={handleResetAndClose}
     >
       <div
-        className="w-full max-w-xl bg-[#FAF8F4] border border-[#DCD7CE] rounded-2xl p-5 sm:p-10 shadow-2xl max-h-[90vh] overflow-y-auto"
+        className="no-scrollbar modal-panel-enter w-full max-w-xl bg-[#FAF8F4] border border-[#DCD7CE] rounded-2xl p-5 sm:p-10 shadow-2xl max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 pb-6 border-b border-[#DCD7CE]">
@@ -264,7 +264,7 @@ export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalP
 
               <button
                 type="submit"
-                className="px-6 py-3 min-h-[44px] rounded-md bg-[#B18A4A] text-[#101010] text-sm font-semibold hover:bg-[#9C773C] transition-colors cursor-pointer"
+                className="btn-interactive px-6 py-3 min-h-[44px] rounded-md bg-[#B18A4A] text-[#101010] text-sm font-semibold hover:bg-[#9C773C] cursor-pointer"
               >
                 Prepare Quote Summary
               </button>

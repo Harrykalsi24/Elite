@@ -52,7 +52,7 @@ export function Navbar({ onRequestQuote, onNavigateHome }: NavbarProps) {
               key={link.href}
               href={`/${link.href}`}
               onClick={(e) => handleLinkClick(e, link.href)}
-              className="text-sm font-medium text-[#171717]/75 hover:text-[#101010] transition-colors duration-200"
+              className="link-underline text-sm font-medium text-[#171717]/75 hover:text-[#101010] transition-colors duration-200"
             >
               {link.label}
             </a>
@@ -70,7 +70,7 @@ export function Navbar({ onRequestQuote, onNavigateHome }: NavbarProps) {
           <button
             type="button"
             onClick={() => onRequestQuote()}
-            className="px-5 py-2.5 rounded-md bg-[#171717] text-[#F5F2EC] text-sm font-medium hover:bg-[#101010] transition-colors duration-200 cursor-pointer"
+            className="btn-interactive px-5 py-2.5 rounded-md bg-[#171717] text-[#F5F2EC] text-sm font-medium hover:bg-[#101010] cursor-pointer"
           >
             Request a Quote
           </button>
@@ -88,44 +88,54 @@ export function Navbar({ onRequestQuote, onNavigateHome }: NavbarProps) {
         </button>
       </div>
 
-      {mobileOpen && (
-        <div
-          id="mobile-nav"
-          className="lg:hidden border-t border-[#DCD7CE] bg-[#FAF8F4] px-4 sm:px-6 py-5 space-y-4"
-        >
-          <nav className="flex flex-col space-y-1" aria-label="Mobile Navigation">
-            {NAV_LINKS.map((link) => (
+      <div
+        id="mobile-nav"
+        aria-hidden={!mobileOpen}
+        className={`lg:hidden grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${
+          mobileOpen
+            ? 'grid-rows-[1fr] opacity-100 border-t border-[#DCD7CE]'
+            : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+        }`}
+      >
+        <div className="overflow-hidden bg-[#FAF8F4]">
+          <div className="px-4 sm:px-6 py-5 space-y-4">
+            <nav className="flex flex-col space-y-1" aria-label="Mobile Navigation">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={`/${link.href}`}
+                  tabIndex={mobileOpen ? 0 : -1}
+                  onClick={(e) => handleLinkClick(e, link.href)}
+                  className="text-base font-medium text-[#171717] py-2.5 min-h-[44px] flex items-center hover:text-[#B18A4A] transition-colors duration-200"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+            <div className="pt-4 border-t border-[#DCD7CE] flex flex-col gap-3">
               <a
-                key={link.href}
-                href={`/${link.href}`}
-                onClick={(e) => handleLinkClick(e, link.href)}
-                className="text-base font-medium text-[#171717] py-2.5 min-h-[44px] flex items-center hover:text-[#B18A4A] transition-colors"
+                href={BUSINESS.phoneHref}
+                tabIndex={mobileOpen ? 0 : -1}
+                className="inline-flex items-center gap-2.5 text-sm font-medium text-[#171717] min-h-[44px]"
               >
-                {link.label}
+                <Phone className="w-4 h-4 text-[#B18A4A]" />
+                <span>{BUSINESS.phone}</span>
               </a>
-            ))}
-          </nav>
-          <div className="pt-4 border-t border-[#DCD7CE] flex flex-col gap-3">
-            <a
-              href={BUSINESS.phoneHref}
-              className="inline-flex items-center gap-2.5 text-sm font-medium text-[#171717] min-h-[44px]"
-            >
-              <Phone className="w-4 h-4 text-[#B18A4A]" />
-              <span>{BUSINESS.phone}</span>
-            </a>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onRequestQuote();
-              }}
-              className="w-full py-3.5 min-h-[44px] rounded-md bg-[#171717] text-[#F5F2EC] text-sm font-medium cursor-pointer"
-            >
-              Request a Quote
-            </button>
+              <button
+                type="button"
+                tabIndex={mobileOpen ? 0 : -1}
+                onClick={() => {
+                  setMobileOpen(false);
+                  onRequestQuote();
+                }}
+                className="btn-interactive w-full py-3.5 min-h-[44px] rounded-md bg-[#171717] text-[#F5F2EC] text-sm font-medium cursor-pointer"
+              >
+                Request a Quote
+              </button>
+            </div>
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }

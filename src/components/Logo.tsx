@@ -3,93 +3,111 @@ interface LogoProps {
   showFullLegal?: boolean;
 }
 
-export function Logo({ variant = 'dark', showFullLegal = false }: LogoProps) {
+export function Logo({ variant = 'dark' }: LogoProps) {
   const isLight = variant === 'light';
+  const strokeColor = isLight ? '#0B0B0B' : '#171717';
+  const titleColor = isLight ? 'text-[#F5F2EC]' : 'text-[#141414]';
+  const subColor = isLight ? 'text-[#F5F2EC]/75' : 'text-[#171717]/75';
 
   return (
-    <div className="inline-flex items-center gap-3 select-none">
+    <div className="inline-flex items-center gap-3 sm:gap-3.5 select-none">
       <svg
-        width="38"
-        height="38"
-        viewBox="0 0 64 64"
+        width="68"
+        height="46"
+        viewBox="0 0 110 74"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="shrink-0"
+        className="shrink-0 w-[56px] h-[38px] sm:w-[68px] sm:h-[46px]"
       >
-        <rect
-          width="64"
-          height="64"
-          rx="12"
-          fill={isLight ? '#1C1C1C' : '#171717'}
-          stroke={isLight ? '#B18A4A' : 'none'}
-          strokeOpacity={isLight ? 0.35 : 0}
-          strokeWidth="1.5"
-        />
-        <g stroke="#B18A4A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M8 40 L16 42.5 M9 38.2 L16.5 40.5" />
-          <path d="M11 30 L17.5 34.5 M9.5 31.5 L12.5 27.5" />
-          <path d="M16 22.5 L20.5 27 M14.5 23.5 L17.5 20.5" />
-          <path d="M21 16.5 L24 23 M19.5 14 L22.5 16.5" />
-          <path d="M26 13.5 L27.5 21.5" />
-          <path d="M32 13 V20.5" />
-          <rect x="27.5" y="8" width="9" height="3.5" rx="1" fill="#B18A4A" stroke="none" />
-          <path d="M36.5 9.75 H38 V13 H32" />
-          <path d="M38 14 L36.5 21.5 M38 14 L40 11.5" />
-          <path d="M44 17.5 L40.5 23.5 M42.5 16 L46.5 18.5" />
-          <path d="M50 23.5 L44.5 28 M49.5 21.5 L52 24.5" />
-          <path d="M55.5 31.5 L47.5 35.5 M54 29 L47 33" />
+        <defs>
+          <linearGradient id={`eliteGold-${variant}`} x1="15" y1="10" x2="95" y2="68" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#E6C273" />
+            <stop offset="55%" stopColor="#C99D4C" />
+            <stop offset="100%" stopColor="#A67C35" />
+          </linearGradient>
+        </defs>
+
+        {/* Radiating contractor tools (bold filled silhouettes with crisp outline) */}
+        <g fill={`url(#eliteGold-${variant})`} stroke={strokeColor} strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round">
+          {/* Chainsaw (bottom-left) */}
+          <path d="M8 58 L23 62 L24 57 L10 53 Q7 54 8 58 Z" />
+          {/* Hammer */}
+          <path d="M13 42 L26 50 L28 47 L16 39 L19 35 L15 33 L9 41 L12 43 Z" />
+          {/* Faucet */}
+          <path d="M22 31 L30 40 L33 38 L26 29 L29 27 L27 24 L20 29 Z" />
+          {/* Paintbrush */}
+          <path d="M31 21 L36 35 L39 34 L35 20 L37 16 L30 18 Z" />
+          {/* Wrench */}
+          <path d="M41 16 L44 31 L47 30 L44 15 Q42 13 41 16 Z" />
+          {/* Paint roller (top-center) */}
+          <rect x="47" y="7" width="16" height="6" rx="1.5" />
+          <path d="M63 10 H66 V16 H55 V30 H52 V14 H63 Z" />
+          {/* Trowel */}
+          <path d="M67 16 L63 31 L66 32 L71 17 L72 13 L68 14 Z" />
+          {/* Cordless drill */}
+          <path d="M77 21 L70 35 L73 37 L79 25 L84 26 L85 22 L78 19 Z" />
+          {/* Shovel */}
+          <path d="M88 31 L77 42 L79 44 L90 33 L94 31 L91 27 Z" />
+          {/* Handsaw (right) */}
+          <path d="M99 42 L82 52 L84 57 L102 47 L99 42 Z" />
+          {/* Bottom-right wrench/rod */}
+          <path d="M97 57 L84 60 L85 63 L98 60 Z" />
         </g>
+
+        {/* Dome base */}
         <path
-          d="M13 46 A19 19 0 0 1 51 46"
-          stroke="#B18A4A"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M10 46.5 Q32 45 54 46.5"
-          stroke="#B18A4A"
+          d="M21 65 A34 34 0 0 1 89 65 Z"
+          fill={`url(#eliteGold-${variant})`}
+          stroke={strokeColor}
           strokeWidth="2"
+          strokeLinejoin="round"
+        />
+
+        {/* Multi-gable house inside dome */}
+        <path
+          d="M27 64 L36 52 L40 57 L51 39 L62 53 L72 41 L84 64"
+          fill="none"
+          stroke={strokeColor}
+          strokeWidth="2.6"
           strokeLinecap="round"
+          strokeLinejoin="round"
         />
         <path
-          d="M16 44.5 L22 37.5 L24.5 40.5 L30.5 30.5 L36.5 38.5 L42.5 31.5 L49.5 44.5"
-          stroke="#B18A4A"
+          d="M38 64 L51 47 L62 62 L72 49 L80 64"
+          fill="none"
+          stroke={strokeColor}
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Chimney */}
+        <path
+          d="M56 43 V37 H61 V47"
+          fill={`url(#eliteGold-${variant})`}
+          stroke={strokeColor}
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        {/* House windows */}
+        <rect x="48" y="53" width="6" height="6" fill={strokeColor} />
+        <rect x="69" y="54" width="7" height="6" fill={strokeColor} />
+
+        {/* Ground line */}
+        <path
+          d="M14 66 Q55 63.5 96 66"
+          stroke={strokeColor}
           strokeWidth="2.2"
           strokeLinecap="round"
-          strokeLinejoin="round"
         />
-        <path
-          d="M23.5 44.5 L30.5 35.5 L36.5 43.5 L42.5 36.5 L46.5 44.5"
-          stroke="#B18A4A"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M33.5 31.5 V29 H36 V34"
-          stroke="#B18A4A"
-          strokeWidth="1.6"
-          strokeLinejoin="round"
-        />
-        <rect x="29" y="38.5" width="3" height="3" stroke="#B18A4A" strokeWidth="1.2" />
-        <rect x="40.5" y="39.5" width="4" height="3" stroke="#B18A4A" strokeWidth="1.2" />
       </svg>
 
       <div className="flex flex-col leading-none">
-        <span
-          className={`text-[15px] font-semibold tracking-tight ${
-            isLight ? 'text-[#F5F2EC]' : 'text-[#101010]'
-          }`}
-        >
-          Elite Electrical
+        <span className={`text-[15px] sm:text-[17px] font-bold tracking-[0.03em] uppercase ${titleColor}`}>
+          ELITE ELECTRICAL
         </span>
-        <span
-          className={`text-[11px] tracking-[0.04em] mt-0.5 ${
-            isLight ? 'text-[#F5F2EC]/65' : 'text-[#171717]/60'
-          }`}
-        >
-          {showFullLegal ? 'and Contracting Group Ltd.' : 'Airdrie, Alberta'}
+        <span className={`text-[9px] sm:text-[10px] font-medium tracking-[0.09em] uppercase mt-1 ${subColor}`}>
+          AND CONTRACTING GROUP LTD.
         </span>
       </div>
     </div>

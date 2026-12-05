@@ -1,0 +1,131 @@
+import { useState } from 'react';
+import { MobileCollapsibleRegion, MobileExpandButton } from './MobileExpandToggle';
+
+const GALLERY_ITEMS = [
+  {
+    id: 'commercial-warehouse',
+    title: 'Commercial Warehouse Lighting & Fit-Out',
+    category: 'Commercial Contracting',
+    image: '/images/real/gmaps-warehouse.jpg',
+    alt: 'Commercial warehouse electrical and high-bay lighting installation with Elite Electrical service van',
+    span: 'lg:col-span-6 aspect-[4/3]',
+  },
+  {
+    id: 'panel-installations',
+    title: 'Breaker Panel & Smart Switch Integration',
+    category: 'Service & Distribution',
+    image: '/images/real/gmaps-panel.jpg',
+    alt: 'Installed Schneider electrical breaker panel with neat wiring and Levven smart switch controller',
+    span: 'lg:col-span-6 aspect-[4/3]',
+  },
+  {
+    id: 'kitchen-renovation',
+    title: 'Custom Kitchen Rough-In & Pot Lights',
+    category: 'Residential Renovation',
+    image: '/images/real/gmaps-kitchen.jpg',
+    alt: 'Custom residential kitchen renovation electrical rough-in and ceiling pot lights',
+    span: 'lg:col-span-4 aspect-[4/3]',
+  },
+  {
+    id: 'cleanroom-lighting',
+    title: 'Commercial Cleanroom LED Lighting',
+    category: 'Commercial Contracting',
+    image: '/images/real/gmaps-cleanroom.jpg',
+    alt: 'Commercial cleanroom and laboratory space with recessed LED troffer lighting',
+    span: 'lg:col-span-4 aspect-[4/3]',
+  },
+  {
+    id: 'residential-living',
+    title: 'Architectural Residential Lighting',
+    category: 'Interior & Lighting',
+    image: '/images/real/gmaps-living.jpg',
+    alt: 'Finished modern living and dining space with recessed architectural lighting',
+    span: 'lg:col-span-4 aspect-[4/3]',
+  },
+];
+
+const INITIAL_MOBILE_PROJECTS = 2;
+
+function ProjectCard({ item }: { item: (typeof GALLERY_ITEMS)[number] }) {
+  return (
+    <figure
+      className={`group relative overflow-hidden rounded-xl border border-[#DCD7CE] bg-[#171717] ${item.span}`}
+    >
+      <img
+        src={item.image}
+        alt={item.alt}
+        loading="lazy"
+        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#101010]/75 via-[#101010]/15 to-transparent" />
+      <figcaption className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 flex items-end justify-between gap-4">
+        <div>
+          <span className="text-[11px] uppercase tracking-[0.14em] text-[#B18A4A] font-semibold">
+            {item.category}
+          </span>
+          <p className="mt-1 text-base sm:text-lg font-medium text-[#F5F2EC]">
+            {item.title}
+          </p>
+        </div>
+      </figcaption>
+    </figure>
+  );
+}
+
+export function ProjectsSection() {
+  const [expanded, setExpanded] = useState(false);
+  const initialItems = GALLERY_ITEMS.slice(0, INITIAL_MOBILE_PROJECTS);
+  const extraItems = GALLERY_ITEMS.slice(INITIAL_MOBILE_PROJECTS);
+
+  return (
+    <section id="projects" className="py-20 lg:py-28 bg-[#F5F2EC]">
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 border-b border-[#DCD7CE] items-end">
+          <div className="lg:col-span-7">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B18A4A]">
+              Our Work
+            </span>
+            <h2 className="mt-3 text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-[-0.025em] leading-[1.12] text-[#101010]">
+              Precision across residential and commercial spaces.
+            </h2>
+          </div>
+          <div className="lg:col-span-5 lg:text-right">
+            <p className="text-xs sm:text-sm text-[#171717]/65 max-w-md lg:ml-auto leading-relaxed">
+              Recent residential and commercial electrical installations completed by Elite Electrical across Airdrie and surrounding areas.
+            </p>
+          </div>
+        </div>
+
+        {/* Asymmetric Editorial Gallery */}
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
+          {initialItems.map((item) => (
+            <ProjectCard key={item.id} item={item} />
+          ))}
+
+          {extraItems.length > 0 && (
+            <MobileCollapsibleRegion
+              id="projects-more"
+              expanded={expanded}
+              breakpoint="lg"
+              gapClass="gap-5"
+            >
+              {extraItems.map((item) => (
+                <ProjectCard key={item.id} item={item} />
+              ))}
+            </MobileCollapsibleRegion>
+          )}
+        </div>
+
+        {extraItems.length > 0 && (
+          <MobileExpandButton
+            expanded={expanded}
+            onToggle={() => setExpanded((prev) => !prev)}
+            controlsId="projects-more"
+            hiddenCount={extraItems.length}
+            breakpoint="lg"
+          />
+        )}
+      </div>
+    </section>
+  );
+}

@@ -6,6 +6,7 @@ const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 30; // 30 days
 
 export interface QuoteDraft {
   name: string;
+  email: string;
   phone: string;
   propertyType: 'Residential' | 'Commercial';
   service: string;
@@ -14,6 +15,7 @@ export interface QuoteDraft {
 
 export interface ContactDraft {
   name: string;
+  email: string;
   phone: string;
   service: string;
   details: string;
@@ -41,6 +43,7 @@ const DEFAULT_PREFS: UserPreferences = {
   expandedProjects: false,
   quoteDraft: {
     name: '',
+    email: '',
     phone: '',
     propertyType: 'Residential',
     service: '',
@@ -48,6 +51,7 @@ const DEFAULT_PREFS: UserPreferences = {
   },
   contactDraft: {
     name: '',
+    email: '',
     phone: '',
     service: 'Custom Kitchen Cabinets & Millwork',
     details: '',

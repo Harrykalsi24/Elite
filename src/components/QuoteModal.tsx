@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { AlertCircle, Check, CheckCircle2, Copy, Phone, X } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Loader2, Phone, RefreshCw, X } from 'lucide-react';
 import { BUSINESS } from '../data/business';
 import { SERVICES } from '../data/services';
+import { isValidEmail, submitInquiryToFormSubmit } from '../utils/formSubmit';
 import { loadUserPreferences, saveUserPreferences } from '../utils/session';
 
 interface QuoteModalProps {
@@ -12,26 +13,29 @@ interface QuoteModalProps {
 
 interface FormErrors {
   name?: string;
+  email?: string;
   phone?: string;
 }
+
+type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
 
 export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalProps) {
   const savedDraft = loadUserPreferences().quoteDraft;
   const [name, setName] = useState(savedDraft.name);
+  const [email, setEmail] = useState(savedDraft.email);
   const [phone, setPhone] = useState(savedDraft.phone);
   const [propertyType, setPropertyType] = useState<'Residential' | 'Commercial'>(savedDraft.propertyType);
   const [service, setService] = useState(initialService || savedDraft.service);
   const [details, setDetails] = useState(savedDraft.details);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [submitted, setSubmitted] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [copyError, setCopyError] = useState('');
+  const [status, setStatus] = useState<SubmitStatus>('idle');
+  const [statusMessage, setStatusMessage] = useState('');
 
   useEffect(() => {
     saveUserPreferences({
-      quoteDraft: { name, phone, propertyType, service, details },
+      quoteDraft: { name, email, phone, propertyType, service, details },
     });
-  }, [name, phone, propertyType, service, details]);
+  }, [name, email, phone, propertyType, service, details]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -46,19 +50,13 @@ export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalP
 
   const activeServices = SERVICES.filter((s) => s.enabled);
 
-  const summaryText = [
-    `Quote Request — ${BUSINESS.name}`,
-    `Name: ${name.trim()}`,
-    `Phone: ${phone.trim()}`,
-    `Property Type: ${propertyType}`,
-    `Service: ${service || 'General Electrical Inquiry'}`,
-    `Details: ${details.trim() || 'Not specified'}`,
-  ].join('\n');
-
   const validate = (): FormErrors => {
     const nextErrors: FormErrors = {};
     if (name.trim().length < 2) {
       nextErrors.name = 'Please enter your name.';
+    }
+    if (!isValidEmail(email)) {
+      nextErrors.email = 'Please enter a valid email address.';
     }
     const digitsOnly = phone.replace(/\D/g, '');
     if (digitsOnly.length < 10) {
@@ -67,7 +65,38 @@ export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalP
     return nextErrors;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const runSubmission = async () => {
+    setStatus('submitting');
+    setStatusMessage('');
+    const result = await submitInquiryToFormSubmit({
+      name,
+      email,
+      phone,
+      propertyType,
+      service: service || 'General Electrical & Contracting Inquiry',
+      details,
+    });
+
+    if (result.ok) {
+      setStatus('success');
+      setStatusMessage(result.message);
+      saveUserPreferences({
+        quoteDraft: {
+          name: '',
+          email: '',
+          phone: '',
+          propertyType: 'Residential',
+          service: '',
+          details: '',
+        },
+      });
+    } else {
+      setStatus('error');
+      setStatusMessage(result.message);
+    }
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
@@ -75,25 +104,29 @@ export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalP
       return;
     }
     setErrors({});
-    setSubmitted(true);
+    await runSubmission();
   };
 
-  const handleCopy = async () => {
-    setCopyError('');
-    try {
-      await navigator.clipboard.writeText(summaryText);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 3000);
-    } catch {
-      setCopyError('Unable to copy automatically. Please select and copy the summary above.');
-    }
+  const handleNewRequest = () => {
+    setName('');
+    setEmail('');
+    setPhone('');
+    setPropertyType('Residential');
+    setService(initialService);
+    setDetails('');
+    setErrors({});
+    setStatus('idle');
+    setStatusMessage('');
   };
 
   const handleResetAndClose = () => {
-    setSubmitted(false);
-    setCopied(false);
-    setCopyError('');
-    setErrors({});
+    if (status === 'success') {
+      handleNewRequest();
+    } else {
+      setStatus('idle');
+      setStatusMessage('');
+      setErrors({});
+    }
     onClose();
   };
 
@@ -118,7 +151,7 @@ export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalP
               id="quote-modal-title"
               className="mt-2 text-2xl font-semibold text-[#171717]"
             >
-              Request an electrical quote
+              Request a project quote
             </h2>
           </div>
           <button
@@ -131,15 +164,15 @@ export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalP
           </button>
         </div>
 
-        {!submitted ? (
+        {(status === 'idle' || status === 'submitting') && (
           <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
-            {(errors.name || errors.phone) && (
+            {(errors.name || errors.email || errors.phone) && (
               <div
                 role="alert"
                 className="flex items-start gap-2.5 p-3 rounded-lg bg-red-50 border border-red-200 text-red-800 text-sm"
               >
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.5} />
-                <span>Please review the highlighted fields before continuing.</span>
+                <span>Please review the highlighted fields before submitting.</span>
               </div>
             )}
 
@@ -202,6 +235,35 @@ export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalP
             </div>
 
             <div>
+              <label
+                htmlFor="quote-email"
+                className="block text-xs font-medium text-[#5e554a] mb-2"
+              >
+                Email address *
+              </label>
+              <input
+                id="quote-email"
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                }}
+                aria-invalid={Boolean(errors.email)}
+                placeholder="you@example.com"
+                className={`w-full px-4 py-3 min-h-11 rounded-lg bg-[#FFFFFF] border text-sm text-[#171717] focus:outline-none ${
+                  errors.email
+                    ? 'border-red-500 focus:border-red-600'
+                    : 'border-[#DCD7CE] focus:border-[#B18A4A]'
+                }`}
+              />
+              {errors.email && (
+                <p className="mt-2 text-xs text-red-700">{errors.email}</p>
+              )}
+            </div>
+
+            <div>
               <span className="block text-xs font-medium text-[#5e554a] mb-2">
                 Property type
               </span>
@@ -236,7 +298,7 @@ export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalP
                 onChange={(e) => setService(e.target.value)}
                 className="w-full px-4 py-3 min-h-11 rounded-lg bg-[#FFFFFF] border border-[#DCD7CE] text-sm text-[#171717] focus:outline-none focus:border-[#B18A4A]"
               >
-                <option value="">General electrical inquiry</option>
+                <option value="">General electrical &amp; contracting inquiry</option>
                 {activeServices.map((s) => (
                   <option key={s.id} value={s.title}>
                     {s.title}
@@ -272,78 +334,100 @@ export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalP
 
               <button
                 type="submit"
-                className="btn-interactive px-6 py-3 min-h-11 rounded-lg bg-[#B18A4A] text-[#101010] text-sm font-semibold hover:bg-[#9C773C] cursor-pointer"
+                disabled={status === 'submitting'}
+                className="btn-interactive inline-flex items-center justify-center gap-2 px-6 py-3 min-h-11 rounded-lg bg-[#B18A4A] text-[#101010] text-sm font-semibold hover:bg-[#9C773C] disabled:opacity-60 cursor-pointer"
               >
-                Prepare quote summary
+                {status === 'submitting' ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} />
+                    <span>Submitting...</span>
+                  </>
+                ) : (
+                  <span>Submit</span>
+                )}
               </button>
             </div>
           </form>
-        ) : (
-          <div className="mt-6 space-y-5">
-            <div
-              role="status"
-              className="flex items-start gap-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm"
-            >
-              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-700" strokeWidth={1.5} />
-              <span>
-                Quote summary prepared. Call <span className="tabular-nums">{BUSINESS.phone}</span> directly or copy your summary below.
-              </span>
+        )}
+
+        {status === 'success' && (
+          <div className="mt-6 space-y-5" role="status">
+            <div className="p-6 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-3">
+              <div className="flex items-center gap-2.5">
+                <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" strokeWidth={1.5} />
+                <h3 className="text-lg font-semibold">Form submitted</h3>
+              </div>
+              <p className="text-sm text-emerald-900 leading-relaxed">{statusMessage}</p>
             </div>
 
-            <div className="p-5 rounded-xl bg-[#FFFFFF] border border-[#DCD7CE]">
-              <p className="text-sm font-semibold text-[#171717]">
-                Project summary
+            <div className="p-5 rounded-xl bg-[#FFFFFF] border border-[#DCD7CE] text-xs text-[#524B42] space-y-1.5">
+              <p>
+                <strong className="text-[#171717]">Name:</strong> {name.trim()}
               </p>
-              <pre className="mt-3 p-4 rounded-lg bg-[#F5F2EC] border border-[#DCD7CE] text-xs text-[#171717] whitespace-pre-wrap font-sans leading-relaxed tabular-nums">
-                {summaryText}
-              </pre>
+              <p>
+                <strong className="text-[#171717]">Email:</strong> {email.trim()}
+              </p>
+              <p>
+                <strong className="text-[#171717]">Phone:</strong> {phone.trim()}
+              </p>
+              <p>
+                <strong className="text-[#171717]">Service:</strong>{' '}
+                {service || 'General Electrical & Contracting Inquiry'}
+              </p>
             </div>
-
-            {copied && (
-              <p role="status" className="text-xs font-medium text-emerald-800">
-                Summary copied to clipboard.
-              </p>
-            )}
-            {copyError && (
-              <p role="alert" className="text-xs font-medium text-red-700">
-                {copyError}
-              </p>
-            )}
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <button
+                type="button"
+                onClick={handleResetAndClose}
+                className="flex-1 px-5 py-3 min-h-11 rounded-lg bg-[#171717] text-[#F5F2EC] text-sm font-medium hover:bg-[#101010] cursor-pointer"
+              >
+                Done
+              </button>
+              <button
+                type="button"
+                onClick={handleNewRequest}
+                className="px-5 py-3 min-h-11 rounded-lg border border-[#DCD7CE] bg-[#FFFFFF] text-sm font-medium text-[#171717] hover:border-[#B18A4A] cursor-pointer"
+              >
+                Submit another request
+              </button>
+            </div>
+          </div>
+        )}
+
+        {status === 'error' && (
+          <div className="mt-6 space-y-5" role="alert">
+            <div className="p-6 rounded-xl bg-red-50 border border-red-200 text-red-950 space-y-3">
+              <div className="flex items-center gap-2.5">
+                <AlertCircle className="w-5 h-5 text-red-700 shrink-0" strokeWidth={1.5} />
+                <h3 className="text-lg font-semibold">Submission error</h3>
+              </div>
+              <p className="text-sm text-red-900 leading-relaxed">{statusMessage}</p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <button
+                type="button"
+                onClick={() => void runSubmission()}
+                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 min-h-11 rounded-lg bg-[#B18A4A] text-[#101010] text-sm font-semibold hover:bg-[#9C773C] cursor-pointer"
+              >
+                <RefreshCw className="w-4 h-4" strokeWidth={1.5} />
+                <span>Try again</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setStatus('idle')}
+                className="px-5 py-3 min-h-11 rounded-lg border border-[#DCD7CE] bg-[#FFFFFF] text-sm font-medium text-[#171717] hover:border-[#B18A4A] cursor-pointer"
+              >
+                Edit form
+              </button>
               <a
                 href={BUSINESS.phoneHref}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 min-h-11 rounded-lg bg-[#171717] text-[#F5F2EC] text-sm font-medium hover:bg-[#101010] transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-11 rounded-lg bg-[#171717] text-[#F5F2EC] text-sm font-medium"
               >
                 <Phone className="w-4 h-4 text-[#B18A4A]" strokeWidth={1.5} />
-                <span className="tabular-nums">Call {BUSINESS.phone}</span>
+                <span>Call</span>
               </a>
-
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-11 rounded-lg border border-[#DCD7CE] bg-[#FFFFFF] text-sm font-medium text-[#171717] hover:border-[#B18A4A] transition-colors cursor-pointer"
-              >
-                {copied ? (
-                  <>
-                    <Check className="w-4 h-4 text-[#B18A4A]" strokeWidth={1.5} />
-                    <span>Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4 text-[#737373]" strokeWidth={1.5} />
-                    <span>Copy summary</span>
-                  </>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setSubmitted(false)}
-                className="inline-flex items-center justify-center px-4 py-3 min-h-11 rounded-lg text-sm font-medium text-[#5e554a] hover:text-[#171717] transition-colors cursor-pointer"
-              >
-                Edit
-              </button>
             </div>
           </div>
         )}

@@ -13,6 +13,8 @@ export const BUSINESS = {
   },
   phone: '+1 (587) 717-8876',
   phoneHref: 'tel:+15877178876',
+  email: 'Elitecontractingroup@gmail.com',
+  emailHref: 'mailto:Elitecontractingroup@gmail.com',
   googleMapsUrl: 'https://maps.app.goo.gl/ZGkchFHi52Vrxa6t8',
   facebookUrl: 'https://www.facebook.com/profile.php?id=61578575760232',
   googleRating: {

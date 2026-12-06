@@ -1,53 +1,97 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { ArrowUpRight, CheckCircle2, Clock, Copy, Check, MapPin, Phone } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowUpRight,
+  CheckCircle2,
+  Clock,
+  Loader2,
+  Mail,
+  MapPin,
+  Phone,
+  RefreshCw,
+} from 'lucide-react';
 import { BUSINESS } from '../../data/business';
 import { SERVICES } from '../../data/services';
+import { isValidEmail, submitInquiryToFormSubmit } from '../../utils/formSubmit';
 import { loadUserPreferences, saveUserPreferences } from '../../utils/session';
+
+type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
 
 export function ContactPage() {
   const saved = loadUserPreferences().contactDraft;
   const [name, setName] = useState(saved.name);
+  const [email, setEmail] = useState(saved.email);
   const [phone, setPhone] = useState(saved.phone);
   const [service, setService] = useState(saved.service);
   const [details, setDetails] = useState(saved.details);
   const [error, setError] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<SubmitStatus>('idle');
+  const [statusMessage, setStatusMessage] = useState('');
 
   useEffect(() => {
     saveUserPreferences({
-      contactDraft: { name, phone, service, details },
+      contactDraft: { name, email, phone, service, details },
     });
-  }, [name, phone, service, details]);
+  }, [name, email, phone, service, details]);
 
   const activeServices = SERVICES.filter((s) => s.enabled);
 
-  const summaryText = [
-    `Estimate Request — ${BUSINESS.name}`,
-    `Name: ${name.trim()}`,
-    `Phone: ${phone.trim()}`,
-    `Service: ${service}`,
-    `Details: ${details.trim() || 'Not specified'}`,
-  ].join('\n');
+  const runSubmission = async () => {
+    setStatus('submitting');
+    setStatusMessage('');
+    const result = await submitInquiryToFormSubmit({
+      name,
+      email,
+      phone,
+      service,
+      details,
+    });
 
-  const handleSubmit = (e: FormEvent) => {
+    if (result.ok) {
+      setStatus('success');
+      setStatusMessage(result.message);
+      saveUserPreferences({
+        contactDraft: {
+          name: '',
+          email: '',
+          phone: '',
+          service: 'Custom Kitchen Cabinets & Millwork',
+          details: '',
+        },
+      });
+    } else {
+      setStatus('error');
+      setStatusMessage(result.message);
+    }
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (name.trim().length < 2 || phone.replace(/\D/g, '').length < 10) {
-      setError('Please enter your name and a valid 10-digit phone number.');
+    if (name.trim().length < 2) {
+      setError('Please enter your name.');
+      return;
+    }
+    if (!isValidEmail(email)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+    if (phone.replace(/\D/g, '').length < 10) {
+      setError('Please enter a valid 10-digit phone number.');
       return;
     }
     setError('');
-    setSubmitted(true);
+    await runSubmission();
   };
 
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(summaryText);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 3000);
-    } catch {
-      // Clipboard may be restricted in non-HTTPS contexts
-    }
+  const handleReset = () => {
+    setName('');
+    setEmail('');
+    setPhone('');
+    setService('Custom Kitchen Cabinets & Millwork');
+    setDetails('');
+    setError('');
+    setStatus('idle');
+    setStatusMessage('');
   };
 
   return (
@@ -62,7 +106,7 @@ export function ContactPage() {
                 Let&apos;s plan your project
               </h1>
               <p className="mt-3 text-sm sm:text-base text-[#524B42] leading-relaxed">
-                Call directly or prepare a project summary below for electrical contracting, panel upgrades, or custom kitchen cabinetry in Airdrie and Calgary.
+                Call directly or submit an inquiry below for electrical contracting, panel upgrades, or custom kitchen cabinetry in Airdrie and Calgary.
               </p>
             </div>
 
@@ -76,6 +120,19 @@ export function ContactPage() {
                     className="mt-0.5 inline-block text-lg font-semibold text-[#171717] hover:text-[#B18A4A] tabular-nums"
                   >
                     {BUSINESS.phone}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 pt-4 border-t border-[#DCD7CE]">
+                <Mail className="w-5 h-5 text-[#B18A4A] shrink-0 mt-0.5" strokeWidth={1.5} />
+                <div>
+                  <p className="text-xs text-[#6E665A]">Email</p>
+                  <a
+                    href={BUSINESS.emailHref}
+                    className="mt-0.5 inline-block text-sm font-medium text-[#171717] hover:text-[#B18A4A] break-all"
+                  >
+                    {BUSINESS.email}
                   </a>
                 </div>
               </div>
@@ -119,10 +176,10 @@ export function ContactPage() {
             <div className="p-7 sm:p-9 rounded-2xl bg-[#FAF8F4] border border-[#DCD7CE]">
               <h2 className="text-2xl font-semibold text-[#171717]">Request an estimate</h2>
               <p className="mt-1 text-sm text-[#524B42]">
-                Select electrical or custom cabinetry below to generate a clean project summary.
+                Submit your project inquiry below and our team will follow up promptly.
               </p>
 
-              {!submitted ? (
+              {(status === 'idle' || status === 'submitting') && (
                 <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
                   {error && (
                     <div role="alert" className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-800 text-sm">
@@ -138,6 +195,7 @@ export function ContactPage() {
                       <input
                         id="contact-name"
                         type="text"
+                        autoComplete="name"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         className="w-full px-4 py-3 min-h-11 rounded-lg bg-[#FFFFFF] border border-[#DCD7CE] text-sm text-[#171717] focus:outline-none focus:border-[#B18A4A]"
@@ -150,11 +208,27 @@ export function ContactPage() {
                       <input
                         id="contact-phone"
                         type="tel"
+                        autoComplete="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         className="w-full px-4 py-3 min-h-11 rounded-lg bg-[#FFFFFF] border border-[#DCD7CE] text-sm text-[#171717] tabular-nums focus:outline-none focus:border-[#B18A4A]"
                       />
                     </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-email" className="block text-xs font-medium text-[#5e554a] mb-2">
+                      Email address *
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      autoComplete="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="w-full px-4 py-3 min-h-11 rounded-lg bg-[#FFFFFF] border border-[#DCD7CE] text-sm text-[#171717] focus:outline-none focus:border-[#B18A4A]"
+                    />
                   </div>
 
                   <div>
@@ -194,21 +268,82 @@ export function ContactPage() {
 
                   <button
                     type="submit"
-                    className="btn-interactive w-full sm:w-auto px-6 py-3 min-h-11 rounded-lg bg-[#171717] text-[#F5F2EC] text-sm font-medium hover:bg-[#101010] cursor-pointer"
+                    disabled={status === 'submitting'}
+                    className="btn-interactive w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-11 rounded-lg bg-[#171717] text-[#F5F2EC] text-sm font-medium hover:bg-[#101010] disabled:opacity-60 cursor-pointer"
                   >
-                    Prepare project summary
+                    {status === 'submitting' ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} />
+                        <span>Submitting...</span>
+                      </>
+                    ) : (
+                      <span>Submit</span>
+                    )}
                   </button>
                 </form>
-              ) : (
-                <div className="mt-6 space-y-4">
-                  <div className="flex items-start gap-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm">
-                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-700" strokeWidth={1.5} />
-                    <span>Summary ready. Call {BUSINESS.phone} or copy your project details below.</span>
+              )}
+
+              {status === 'success' && (
+                <div className="mt-6 space-y-5" role="status">
+                  <div className="p-6 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-3">
+                    <div className="flex items-center gap-2.5">
+                      <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" strokeWidth={1.5} />
+                      <h3 className="text-lg font-semibold">Form submitted</h3>
+                    </div>
+                    <p className="text-sm text-emerald-900 leading-relaxed">{statusMessage}</p>
                   </div>
-                  <pre className="p-4 rounded-lg bg-[#F5F2EC] border border-[#DCD7CE] text-xs text-[#171717] whitespace-pre-wrap font-sans leading-relaxed">
-                    {summaryText}
-                  </pre>
+
+                  <div className="p-5 rounded-xl bg-[#FFFFFF] border border-[#DCD7CE] text-xs text-[#524B42] space-y-1.5">
+                    <p>
+                      <strong className="text-[#171717]">Name:</strong> {name.trim()}
+                    </p>
+                    <p>
+                      <strong className="text-[#171717]">Email:</strong> {email.trim()}
+                    </p>
+                    <p>
+                      <strong className="text-[#171717]">Phone:</strong> {phone.trim()}
+                    </p>
+                    <p>
+                      <strong className="text-[#171717]">Service:</strong> {service}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="px-5 py-3 min-h-11 rounded-lg bg-[#171717] text-[#F5F2EC] text-sm font-medium hover:bg-[#101010] cursor-pointer"
+                  >
+                    Submit another inquiry
+                  </button>
+                </div>
+              )}
+
+              {status === 'error' && (
+                <div className="mt-6 space-y-5" role="alert">
+                  <div className="p-6 rounded-xl bg-red-50 border border-red-200 text-red-950 space-y-3">
+                    <div className="flex items-center gap-2.5">
+                      <AlertCircle className="w-5 h-5 text-red-700 shrink-0" strokeWidth={1.5} />
+                      <h3 className="text-lg font-semibold">Submission error</h3>
+                    </div>
+                    <p className="text-sm text-red-900 leading-relaxed">{statusMessage}</p>
+                  </div>
+
                   <div className="flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      onClick={() => void runSubmission()}
+                      className="inline-flex items-center gap-2 px-5 py-3 min-h-11 rounded-lg bg-[#B18A4A] text-[#101010] text-sm font-semibold hover:bg-[#9C773C] cursor-pointer"
+                    >
+                      <RefreshCw className="w-4 h-4" strokeWidth={1.5} />
+                      <span>Try again</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setStatus('idle')}
+                      className="px-5 py-3 min-h-11 rounded-lg border border-[#DCD7CE] bg-[#FFFFFF] text-sm font-medium text-[#171717] hover:border-[#B18A4A] cursor-pointer"
+                    >
+                      Edit form
+                    </button>
                     <a
                       href={BUSINESS.phoneHref}
                       className="inline-flex items-center gap-2 px-5 py-3 min-h-11 rounded-lg bg-[#171717] text-[#F5F2EC] text-sm font-medium"
@@ -216,21 +351,6 @@ export function ContactPage() {
                       <Phone className="w-4 h-4 text-[#B18A4A]" strokeWidth={1.5} />
                       <span>Call {BUSINESS.phone}</span>
                     </a>
-                    <button
-                      type="button"
-                      onClick={handleCopy}
-                      className="inline-flex items-center gap-2 px-5 py-3 min-h-11 rounded-lg border border-[#DCD7CE] bg-[#FFFFFF] text-sm font-medium text-[#171717] cursor-pointer"
-                    >
-                      {copied ? <Check className="w-4 h-4 text-[#B18A4A]" /> : <Copy className="w-4 h-4 text-[#737373]" />}
-                      <span>{copied ? 'Copied' : 'Copy summary'}</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSubmitted(false)}
-                      className="px-4 py-3 min-h-11 text-sm font-medium text-[#524B42] hover:text-[#171717] cursor-pointer"
-                    >
-                      Edit
-                    </button>
                   </div>
                 </div>
               )}

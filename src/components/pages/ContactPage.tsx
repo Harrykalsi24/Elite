@@ -51,9 +51,9 @@ export function ContactPage() {
   };
 
   return (
-    <div className="bg-[#F5F2EC] py-14 lg:py-20">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+    <div className="bg-[#F5F2EC] py-12 sm:py-16 lg:py-20">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left: Direct Contact & Hours */}
           <div className="lg:col-span-5 space-y-8 reveal-fade-up">
             <div>

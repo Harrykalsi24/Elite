@@ -10,8 +10,8 @@ export function FinalCtaSection({ onRequestQuote }: FinalCtaSectionProps) {
   const sectionRef = useScrollReveal<HTMLDivElement>();
 
   return (
-    <section id="contact" className="py-20 lg:py-28 bg-[#101010] text-[#F5F2EC]">
-      <div ref={sectionRef} className="max-w-[1440px] mx-auto px-6 lg:px-12">
+    <section id="contact" className="py-16 sm:py-20 lg:py-24 bg-[#101010] text-[#F5F2EC]">
+      <div ref={sectionRef} className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-8">
             <span className="text-xs font-medium text-[#B18A4A]">

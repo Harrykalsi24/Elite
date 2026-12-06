@@ -101,7 +101,7 @@ function ServiceCard({
           {service.benefit}
         </p>
 
-        <div className="mt-5 pt-1 flex flex-wrap items-center gap-5">
+        <div className="mt-auto pt-5 flex flex-wrap items-center gap-5">
           <button
             type="button"
             onClick={() => onRequestQuote(service.title)}
@@ -138,8 +138,8 @@ export function ServicesSection({ onRequestQuote, onOpenCustomCabinets }: Servic
   const extraServices = activeServices.slice(INITIAL_MOBILE_COUNT);
 
   return (
-    <section id="services" className="py-20 lg:py-28 bg-[#F5F2EC]">
-      <div ref={sectionRef} className="max-w-[1440px] mx-auto px-6 lg:px-12">
+    <section id="services" className="py-16 sm:py-20 lg:py-24 bg-[#F5F2EC]">
+      <div ref={sectionRef} className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
         {/* Editorial Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 border-b border-[#DCD7CE] items-end">
           <div className="lg:col-span-7">

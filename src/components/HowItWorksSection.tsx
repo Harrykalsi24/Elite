@@ -25,8 +25,8 @@ export function HowItWorksSection() {
   const sectionRef = useScrollReveal<HTMLDivElement>();
 
   return (
-    <section className="py-20 lg:py-24 bg-[#FAF8F4] border-b border-[#DCD7CE]">
-      <div ref={sectionRef} className="max-w-[1440px] mx-auto px-6 lg:px-12">
+    <section className="py-16 sm:py-20 lg:py-24 bg-[#FAF8F4] border-b border-[#DCD7CE]">
+      <div ref={sectionRef} className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
         <div className="max-w-2xl">
           <span className="text-xs font-medium text-[#B18A4A]">
             How it works

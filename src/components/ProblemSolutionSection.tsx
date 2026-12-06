@@ -54,8 +54,8 @@ export function ProblemSolutionSection({ onRequestQuote }: ProblemSolutionSectio
   );
 
   return (
-    <section id="about" className="py-20 lg:py-28 bg-[#FFFFFF] border-y border-[#DCD7CE]">
-      <div ref={sectionRef} className="max-w-[1440px] mx-auto px-6 lg:px-12">
+    <section id="about" className="py-16 sm:py-20 lg:py-24 bg-[#FFFFFF] border-y border-[#DCD7CE]">
+      <div ref={sectionRef} className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Sticky Editorial Column */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">

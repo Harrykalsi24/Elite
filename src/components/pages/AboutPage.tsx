@@ -9,8 +9,8 @@ interface AboutPageProps {
 
 export function AboutPage({ onRequestQuote, onNavigate }: AboutPageProps) {
   return (
-    <div className="bg-[#F5F2EC] py-14 lg:py-20">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+    <div className="bg-[#F5F2EC] py-12 sm:py-16 lg:py-20">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
         {/* Header */}
         <div className="reveal-fade-up grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b border-[#DCD7CE] items-center">
           <div className="lg:col-span-7 space-y-5">
@@ -44,8 +44,8 @@ export function AboutPage({ onRequestQuote, onNavigate }: AboutPageProps) {
         </div>
 
         {/* Pillars */}
-        <section className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="card-lift p-7 rounded-2xl bg-[#FAF8F4] border border-[#DCD7CE]">
+        <section className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <div className="card-lift h-full p-6 sm:p-7 rounded-2xl bg-[#FAF8F4] border border-[#DCD7CE] flex flex-col">
             <ShieldCheck className="w-5 h-5 text-[#B18A4A]" strokeWidth={1.5} />
             <h2 className="mt-4 text-xl font-semibold text-[#171717]">Code &amp; Safety First</h2>
             <p className="mt-2 text-sm text-[#524B42] leading-relaxed">
@@ -53,7 +53,7 @@ export function AboutPage({ onRequestQuote, onNavigate }: AboutPageProps) {
             </p>
           </div>
 
-          <div className="card-lift p-7 rounded-2xl bg-[#FAF8F4] border border-[#DCD7CE]">
+          <div className="card-lift h-full p-6 sm:p-7 rounded-2xl bg-[#FAF8F4] border border-[#DCD7CE] flex flex-col">
             <Wrench className="w-5 h-5 text-[#B18A4A]" strokeWidth={1.5} />
             <h2 className="mt-4 text-xl font-semibold text-[#171717]">Electrical + Cabinetry Synergy</h2>
             <p className="mt-2 text-sm text-[#524B42] leading-relaxed">
@@ -61,7 +61,7 @@ export function AboutPage({ onRequestQuote, onNavigate }: AboutPageProps) {
             </p>
           </div>
 
-          <div className="card-lift p-7 rounded-2xl bg-[#FAF8F4] border border-[#DCD7CE]">
+          <div className="card-lift h-full p-6 sm:p-7 rounded-2xl bg-[#FAF8F4] border border-[#DCD7CE] flex flex-col">
             <Award className="w-5 h-5 text-[#B18A4A]" strokeWidth={1.5} />
             <h2 className="mt-4 text-xl font-semibold text-[#171717]">Local Accountability</h2>
             <p className="mt-2 text-sm text-[#524B42] leading-relaxed">

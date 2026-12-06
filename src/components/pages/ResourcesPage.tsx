@@ -30,8 +30,8 @@ const SELECTED_WORKS = [
 
 export function ResourcesPage({ onRequestQuote, onNavigate }: ResourcesPageProps) {
   return (
-    <div className="bg-[#F5F2EC] py-14 lg:py-20">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+    <div className="bg-[#F5F2EC] py-12 sm:py-16 lg:py-20">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
         {/* Header */}
         <div className="reveal-fade-up grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-[#DCD7CE] items-end">
           <div className="lg:col-span-7">
@@ -48,11 +48,11 @@ export function ResourcesPage({ onRequestQuote, onNavigate }: ResourcesPageProps
         </div>
 
         {/* Care & Planning Guides */}
-        <section className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <section className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
           {CARE_GUIDES.map((guide) => (
             <article
               key={guide.id}
-              className="card-lift p-7 rounded-2xl bg-[#FAF8F4] border border-[#DCD7CE] flex flex-col justify-between"
+              className="card-lift h-full p-6 sm:p-7 rounded-2xl bg-[#FAF8F4] border border-[#DCD7CE] flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center gap-2 text-xs font-medium text-[#B18A4A]">

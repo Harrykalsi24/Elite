@@ -84,8 +84,8 @@ export function ProjectsSection() {
   const extraItems = GALLERY_ITEMS.slice(INITIAL_MOBILE_PROJECTS);
 
   return (
-    <section id="projects" className="py-20 lg:py-28 bg-[#F5F2EC]">
-      <div ref={sectionRef} className="max-w-[1440px] mx-auto px-6 lg:px-12">
+    <section id="projects" className="py-16 sm:py-20 lg:py-24 bg-[#F5F2EC]">
+      <div ref={sectionRef} className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 border-b border-[#DCD7CE] items-end">
           <div className="lg:col-span-7">
             <span className="text-xs font-medium text-[#B18A4A]">

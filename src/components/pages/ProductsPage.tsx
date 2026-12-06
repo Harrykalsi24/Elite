@@ -38,8 +38,8 @@ export function ProductsPage({ onRequestQuote, onNavigate }: ProductsPageProps) 
   };
 
   return (
-    <div className="bg-[#F5F2EC] py-14 lg:py-20">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+    <div className="bg-[#F5F2EC] py-12 sm:py-16 lg:py-20">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
         {/* Header */}
         <div className="reveal-fade-up grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-[#DCD7CE] items-end">
           <div className="lg:col-span-7">
@@ -83,13 +83,13 @@ export function ProductsPage({ onRequestQuote, onNavigate }: ProductsPageProps) 
         </div>
 
         {/* Catalogue Grid */}
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {items.map((item) => {
             const Icon = getCategoryIcon(item.category);
             return (
               <article
                 key={item.id}
-                className="card-lift p-7 rounded-2xl bg-[#FAF8F4] border border-[#DCD7CE] flex flex-col justify-between"
+                className="card-lift h-full p-6 sm:p-7 rounded-2xl bg-[#FAF8F4] border border-[#DCD7CE] flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-4">

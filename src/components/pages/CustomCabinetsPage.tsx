@@ -13,8 +13,8 @@ export function CustomCabinetsPage({ onRequestQuote, onNavigate }: CustomCabinet
   return (
     <div className="bg-[#F5F2EC]">
       {/* Hero */}
-      <section className="pt-12 pb-16 lg:pt-20 lg:pb-24 border-b border-[#DCD7CE]">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <section className="py-12 sm:py-16 lg:py-20 border-b border-[#DCD7CE]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-6 reveal-fade-up">
             <div className="inline-flex items-center gap-2 text-xs font-medium text-[#B18A4A]">
               <Layers className="w-4 h-4" strokeWidth={1.5} />
@@ -81,8 +81,8 @@ export function CustomCabinetsPage({ onRequestQuote, onNavigate }: CustomCabinet
       </section>
 
       {/* Dual-Craft Advantage */}
-      <section className="py-16 lg:py-20 bg-[#FAF8F4] border-b border-[#DCD7CE]">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <section className="py-14 sm:py-16 lg:py-20 bg-[#FAF8F4] border-b border-[#DCD7CE]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="flex items-start gap-4">
               <div className="w-10 h-10 rounded-lg bg-[#EDE8DF] border border-[#DCD7CE] flex items-center justify-center shrink-0">
@@ -124,8 +124,8 @@ export function CustomCabinetsPage({ onRequestQuote, onNavigate }: CustomCabinet
       </section>
 
       {/* Spaces We Build */}
-      <section className="py-20 lg:py-24 border-b border-[#DCD7CE]">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <section className="py-16 sm:py-20 lg:py-24 border-b border-[#DCD7CE]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 border-b border-[#DCD7CE] items-end">
             <div className="lg:col-span-7">
               <span className="text-xs font-medium text-[#B18A4A]">Spaces &amp; applications</span>
@@ -144,7 +144,7 @@ export function CustomCabinetsPage({ onRequestQuote, onNavigate }: CustomCabinet
             {CABINET_SPACES.map((space) => (
               <article
                 key={space.id}
-                className="card-lift p-7 rounded-2xl bg-[#FAF8F4] border border-[#DCD7CE] flex flex-col justify-between"
+                className="card-lift h-full p-6 sm:p-7 rounded-2xl bg-[#FAF8F4] border border-[#DCD7CE] flex flex-col justify-between"
               >
                 <div>
                   <span className="text-xs font-medium text-[#B18A4A]">{space.tag}</span>
@@ -177,8 +177,8 @@ export function CustomCabinetsPage({ onRequestQuote, onNavigate }: CustomCabinet
       </section>
 
       {/* 5-Step Process */}
-      <section className="py-20 lg:py-24 bg-[#171717] text-[#F5F2EC]">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <section className="py-16 sm:py-20 lg:py-24 bg-[#171717] text-[#F5F2EC]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
           <div className="max-w-2xl">
             <span className="text-xs font-medium text-[#D4B274]">Under-one-roof process</span>
             <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-[-0.025em]">
@@ -208,8 +208,8 @@ export function CustomCabinetsPage({ onRequestQuote, onNavigate }: CustomCabinet
       </section>
 
       {/* Door Styles & Materials Preview */}
-      <section className="py-20 lg:py-24 border-b border-[#DCD7CE]">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <section className="py-16 sm:py-20 lg:py-24 border-b border-[#DCD7CE]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#DCD7CE]">
             <div>
               <span className="text-xs font-medium text-[#B18A4A]">Door styles &amp; finishes</span>
@@ -260,7 +260,7 @@ export function CustomCabinetsPage({ onRequestQuote, onNavigate }: CustomCabinet
               {DOOR_STYLES.map((mat) => (
                 <div
                   key={mat.id}
-                  className="card-lift p-6 rounded-xl bg-[#FAF8F4] border border-[#DCD7CE] flex flex-col justify-between"
+                  className="card-lift h-full p-6 rounded-xl bg-[#FAF8F4] border border-[#DCD7CE] flex flex-col justify-between"
                 >
                   <div>
                     <span className="text-xs font-medium text-[#B18A4A]">{mat.subtitle}</span>

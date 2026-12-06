@@ -47,7 +47,7 @@ export function ContactPage() {
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Left: Direct Contact & Hours */}
-          <div className="lg:col-span-5 space-y-8">
+          <div className="lg:col-span-5 space-y-8 reveal-fade-up">
             <div>
               <span className="text-xs font-medium text-[#B18A4A]">Contact</span>
               <h1 className="mt-3 text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#171717]">
@@ -107,7 +107,7 @@ export function ContactPage() {
           </div>
 
           {/* Right: Inline Estimate Form */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 reveal-fade-up reveal-delay-1">
             <div className="p-7 sm:p-9 rounded-2xl bg-[#FAF8F4] border border-[#DCD7CE]">
               <h2 className="text-2xl font-semibold text-[#171717]">Request an estimate</h2>
               <p className="mt-1 text-sm text-[#524B42]">

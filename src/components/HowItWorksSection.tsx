@@ -1,3 +1,5 @@
+import { useScrollReveal } from '../hooks/useScrollReveal';
+
 const STEPS = [
   {
     step: '1',
@@ -20,9 +22,11 @@ const STEPS = [
 ];
 
 export function HowItWorksSection() {
+  const sectionRef = useScrollReveal<HTMLDivElement>();
+
   return (
     <section className="py-20 lg:py-24 bg-[#FAF8F4] border-b border-[#DCD7CE]">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <div ref={sectionRef} className="max-w-[1440px] mx-auto px-6 lg:px-12">
         <div className="max-w-2xl">
           <span className="text-xs font-medium text-[#B18A4A]">
             How it works
@@ -41,7 +45,7 @@ export function HowItWorksSection() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
             {STEPS.map((item) => (
-              <div key={item.step} className="relative pt-2 md:pt-12">
+              <div key={item.step} className="stagger-item relative pt-2 md:pt-12">
                 <div className="hidden md:flex items-center justify-center w-12 h-12 rounded-full bg-[#FAF8F4] border border-[#DCD7CE] absolute top-0 left-0 text-base font-medium tabular-nums text-[#B18A4A]">
                   {item.step}
                 </div>

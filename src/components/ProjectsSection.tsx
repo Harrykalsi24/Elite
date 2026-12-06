@@ -50,13 +50,13 @@ const INITIAL_MOBILE_PROJECTS = 2;
 function ProjectCard({ item }: { item: (typeof GALLERY_ITEMS)[number] }) {
   return (
     <figure
-      className={`group relative overflow-hidden rounded-xl border border-[#DCD7CE] bg-[#171717] ${item.span}`}
+      className={`stagger-item card-lift group relative overflow-hidden rounded-xl border border-[#DCD7CE] bg-[#171717] ${item.span}`}
     >
       <img
         src={item.image}
         alt={item.alt}
         loading="lazy"
-        className="w-full h-full object-cover"
+        className="img-zoom w-full h-full object-cover"
       />
       <div
         className="absolute inset-0 bg-gradient-to-t from-[#171717]/95 via-[#171717]/75 via-40% to-transparent"

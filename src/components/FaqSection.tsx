@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown, Phone } from 'lucide-react';
 import { BUSINESS } from '../data/business';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 import { MobileCollapsibleRegion, MobileExpandButton } from './MobileExpandToggle';
 
 interface FaqSectionProps {
@@ -40,6 +41,7 @@ const INITIAL_MOBILE_FAQS = 3;
 export function FaqSection({ onRequestQuote }: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [expanded, setExpanded] = useState(false);
+  const sectionRef = useScrollReveal<HTMLDivElement>();
 
   const initialFaqs = FAQS.slice(0, INITIAL_MOBILE_FAQS);
   const extraFaqs = FAQS.slice(INITIAL_MOBILE_FAQS);
@@ -47,7 +49,7 @@ export function FaqSection({ onRequestQuote }: FaqSectionProps) {
   const renderFaq = (faq: (typeof FAQS)[number], index: number) => {
     const isOpen = openIndex === index;
     return (
-      <div key={faq.question} className="py-1">
+      <div key={faq.question} className="stagger-item py-1">
         <button
           type="button"
           onClick={() => setOpenIndex(isOpen ? null : index)}
@@ -77,7 +79,7 @@ export function FaqSection({ onRequestQuote }: FaqSectionProps) {
 
   return (
     <section id="faqs" className="py-20 lg:py-28 bg-[#F5F2EC]">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <div ref={sectionRef} className="max-w-[1440px] mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-5">
             <span className="text-xs font-medium text-[#B18A4A]">

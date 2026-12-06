@@ -15,7 +15,7 @@ export function CustomCabinetsPage({ onRequestQuote, onNavigate }: CustomCabinet
       {/* Hero */}
       <section className="pt-12 pb-16 lg:pt-20 lg:pb-24 border-b border-[#DCD7CE]">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-6 space-y-6 reveal-fade-up">
             <div className="inline-flex items-center gap-2 text-xs font-medium text-[#B18A4A]">
               <Layers className="w-4 h-4" strokeWidth={1.5} />
               <span>Custom Cabinetry &amp; Millwork Division</span>
@@ -65,12 +65,12 @@ export function CustomCabinetsPage({ onRequestQuote, onNavigate }: CustomCabinet
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-2xl border border-[#DCD7CE] bg-[#171717]/5 aspect-[4/3]">
+          <div className="lg:col-span-6 reveal-fade-up reveal-delay-1">
+            <div className="group relative overflow-hidden rounded-2xl border border-[#DCD7CE] bg-[#171717]/5 aspect-[4/3]">
               <img
                 src={`${import.meta.env.BASE_URL}images/cabinets-hero.jpg`}
                 alt="Custom rift-cut white oak and matte charcoal kitchen cabinetry with stone island and warm under-cabinet LED lighting"
-                className="w-full h-full object-cover"
+                className="img-zoom w-full h-full object-cover"
               />
             </div>
           </div>
@@ -141,7 +141,7 @@ export function CustomCabinetsPage({ onRequestQuote, onNavigate }: CustomCabinet
             {CABINET_SPACES.map((space) => (
               <article
                 key={space.id}
-                className="p-7 rounded-2xl bg-[#FAF8F4] border border-[#DCD7CE] flex flex-col justify-between"
+                className="card-lift p-7 rounded-2xl bg-[#FAF8F4] border border-[#DCD7CE] flex flex-col justify-between"
               >
                 <div>
                   <span className="text-xs font-medium text-[#B18A4A]">{space.tag}</span>
@@ -190,7 +190,7 @@ export function CustomCabinetsPage({ onRequestQuote, onNavigate }: CustomCabinet
             {CABINET_PROCESS.map((step) => (
               <div
                 key={step.step}
-                className="p-6 rounded-2xl bg-[#FAF8F4]/5 border border-[#F5F2EC]/12 flex flex-col justify-between"
+                className="card-lift p-6 rounded-2xl bg-[#FAF8F4]/5 border border-[#F5F2EC]/12 flex flex-col justify-between"
               >
                 <div>
                   <span className="text-xs font-semibold tabular-nums text-[#D4B274]">{step.step}</span>
@@ -226,12 +226,12 @@ export function CustomCabinetsPage({ onRequestQuote, onNavigate }: CustomCabinet
 
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-[#DCD7CE] aspect-[4/3] bg-[#171717]/5">
+              <div className="group overflow-hidden rounded-2xl border border-[#DCD7CE] aspect-[4/3] bg-[#171717]/5">
                 <img
                   src={`${import.meta.env.BASE_URL}images/cabinets-materials.jpg`}
                   alt="Solid walnut, painted MDF shaker door, brushed brass pull, and dovetail drawer box"
                   loading="lazy"
-                  className="w-full h-full object-cover"
+                  className="img-zoom w-full h-full object-cover"
                 />
               </div>
               <div className="mt-5 p-6 rounded-xl bg-[#FAF8F4] border border-[#DCD7CE] flex items-start gap-3">
@@ -257,7 +257,7 @@ export function CustomCabinetsPage({ onRequestQuote, onNavigate }: CustomCabinet
               {DOOR_STYLES.map((mat) => (
                 <div
                   key={mat.id}
-                  className="p-6 rounded-xl bg-[#FAF8F4] border border-[#DCD7CE] flex flex-col justify-between"
+                  className="card-lift p-6 rounded-xl bg-[#FAF8F4] border border-[#DCD7CE] flex flex-col justify-between"
                 >
                   <div>
                     <span className="text-xs font-medium text-[#B18A4A]">{mat.subtitle}</span>

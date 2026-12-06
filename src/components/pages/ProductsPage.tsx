@@ -35,7 +35,7 @@ export function ProductsPage({ onRequestQuote, onNavigate }: ProductsPageProps) 
     <div className="bg-[#F5F2EC] py-14 lg:py-20">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         {/* Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-[#DCD7CE] items-end">
+        <div className="reveal-fade-up grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-[#DCD7CE] items-end">
           <div className="lg:col-span-7">
             <span className="text-xs font-medium text-[#B18A4A]">Products &amp; Materials</span>
             <h1 className="mt-3 text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#171717]">
@@ -83,7 +83,7 @@ export function ProductsPage({ onRequestQuote, onNavigate }: ProductsPageProps) 
             return (
               <article
                 key={item.id}
-                className="p-7 rounded-2xl bg-[#FAF8F4] border border-[#DCD7CE] flex flex-col justify-between"
+                className="card-lift p-7 rounded-2xl bg-[#FAF8F4] border border-[#DCD7CE] flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-4">

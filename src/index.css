@@ -81,6 +81,14 @@
   animation-delay: 180ms;
 }
 
+.reveal-delay-3 {
+  animation-delay: 250ms;
+}
+
+.reveal-delay-4 {
+  animation-delay: 320ms;
+}
+
 /* Modal backdrop & panel transitions (180-220ms) */
 @keyframes modalBackdropIn {
   from {
@@ -145,19 +153,59 @@
   transform: scaleX(1);
 }
 
+/* Card lift & image zoom (GPU-composited transform + border-color only) */
+.card-lift {
+  transition:
+    transform 220ms var(--ease-out),
+    border-color 220ms var(--ease-out);
+}
+
+.card-lift:hover {
+  transform: translateY(-3px);
+  border-color: rgba(177, 138, 74, 0.55);
+}
+
+.img-zoom {
+  transition: transform 420ms var(--ease-out);
+}
+
+.group:hover .img-zoom {
+  transform: scale(1.03);
+}
+
 /* Restrained scroll reveal (visible by default if JS fails) */
 .js-motion [data-reveal="pending"] {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(12px);
 }
 
 [data-reveal="visible"] {
   opacity: 1;
   transform: translateY(0);
   transition:
-    opacity 420ms var(--ease-out),
-    transform 420ms var(--ease-out);
+    opacity 440ms var(--ease-out),
+    transform 440ms var(--ease-out);
 }
+
+/* Staggered children inside scroll-reveal containers */
+.js-motion [data-reveal="pending"] .stagger-item {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+[data-reveal="visible"] .stagger-item {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 400ms var(--ease-out),
+    transform 400ms var(--ease-out);
+}
+
+[data-reveal="visible"] .stagger-item:nth-child(2) { transition-delay: 60ms; }
+[data-reveal="visible"] .stagger-item:nth-child(3) { transition-delay: 120ms; }
+[data-reveal="visible"] .stagger-item:nth-child(4) { transition-delay: 180ms; }
+[data-reveal="visible"] .stagger-item:nth-child(5) { transition-delay: 240ms; }
+[data-reveal="visible"] .stagger-item:nth-child(6) { transition-delay: 300ms; }
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -169,14 +217,21 @@
     animation: none;
   }
   .btn-interactive,
+  .card-lift,
+  .img-zoom,
   .link-underline::after,
-  [data-reveal="visible"] {
+  [data-reveal="visible"],
+  [data-reveal="visible"] .stagger-item {
     transition: none;
+    transition-delay: 0ms;
   }
-  .btn-interactive:active:not(:disabled) {
+  .btn-interactive:active:not(:disabled),
+  .card-lift:hover,
+  .group:hover .img-zoom {
     transform: none;
   }
-  .js-motion [data-reveal="pending"] {
+  .js-motion [data-reveal="pending"],
+  .js-motion [data-reveal="pending"] .stagger-item {
     opacity: 1;
     transform: none;
   }

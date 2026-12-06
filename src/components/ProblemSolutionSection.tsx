@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { BUSINESS } from '../data/business';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 import { MobileCollapsibleRegion, MobileExpandButton } from './MobileExpandToggle';
 
 interface ProblemSolutionSectionProps {
@@ -29,13 +30,14 @@ const INITIAL_MOBILE_CONCERNS = 2;
 
 export function ProblemSolutionSection({ onRequestQuote }: ProblemSolutionSectionProps) {
   const [expanded, setExpanded] = useState(false);
+  const sectionRef = useScrollReveal<HTMLDivElement>();
   const initialConcerns = CUSTOMER_CONCERNS.slice(0, INITIAL_MOBILE_CONCERNS);
   const extraConcerns = CUSTOMER_CONCERNS.slice(INITIAL_MOBILE_CONCERNS);
 
   const renderConcern = (item: (typeof CUSTOMER_CONCERNS)[number], idx: number) => (
     <div
       key={item.title}
-      className="py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline"
+      className="stagger-item py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline"
     >
       <span className="sm:col-span-2 text-lg font-medium tabular-nums text-[#B18A4A]">
         {idx + 1}
@@ -53,7 +55,7 @@ export function ProblemSolutionSection({ onRequestQuote }: ProblemSolutionSectio
 
   return (
     <section id="about" className="py-20 lg:py-28 bg-[#FFFFFF] border-y border-[#DCD7CE]">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <div ref={sectionRef} className="max-w-[1440px] mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Sticky Editorial Column */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">

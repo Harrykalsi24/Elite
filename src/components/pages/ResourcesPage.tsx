@@ -33,7 +33,7 @@ export function ResourcesPage({ onRequestQuote, onNavigate }: ResourcesPageProps
     <div className="bg-[#F5F2EC] py-14 lg:py-20">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         {/* Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-[#DCD7CE] items-end">
+        <div className="reveal-fade-up grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-[#DCD7CE] items-end">
           <div className="lg:col-span-7">
             <span className="text-xs font-medium text-[#B18A4A]">Resources &amp; Care</span>
             <h1 className="mt-3 text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#171717]">
@@ -52,7 +52,7 @@ export function ResourcesPage({ onRequestQuote, onNavigate }: ResourcesPageProps
           {CARE_GUIDES.map((guide) => (
             <article
               key={guide.id}
-              className="p-7 rounded-2xl bg-[#FAF8F4] border border-[#DCD7CE] flex flex-col justify-between"
+              className="card-lift p-7 rounded-2xl bg-[#FAF8F4] border border-[#DCD7CE] flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center gap-2 text-xs font-medium text-[#B18A4A]">
@@ -97,14 +97,14 @@ export function ResourcesPage({ onRequestQuote, onNavigate }: ResourcesPageProps
             {SELECTED_WORKS.map((work) => (
               <figure
                 key={work.title}
-                className="overflow-hidden rounded-2xl border border-[#DCD7CE] bg-[#FAF8F4]"
+                className="card-lift group overflow-hidden rounded-2xl border border-[#DCD7CE] bg-[#FAF8F4]"
               >
                 <div className="aspect-[4/3] overflow-hidden bg-[#171717]/5">
                   <img
                     src={work.image}
                     alt={work.alt}
                     loading="lazy"
-                    className="w-full h-full object-cover"
+                    className="img-zoom w-full h-full object-cover"
                   />
                 </div>
                 <figcaption className="p-5">

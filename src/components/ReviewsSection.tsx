@@ -1,10 +1,13 @@
 import { ArrowUpRight, Star } from 'lucide-react';
 import { BUSINESS } from '../data/business';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 
 export function ReviewsSection() {
+  const sectionRef = useScrollReveal<HTMLDivElement>();
+
   return (
     <section className="py-20 lg:py-24 bg-[#FFFFFF] border-y border-[#DCD7CE]">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <div ref={sectionRef} className="max-w-[1440px] mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7">
             <span className="text-xs font-medium text-[#B18A4A]">
@@ -25,7 +28,7 @@ export function ReviewsSection() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-[#DCD7CE] bg-[#FAF8F4] p-8 sm:p-10">
+            <div className="card-lift rounded-2xl border border-[#DCD7CE] bg-[#FAF8F4] p-8 sm:p-10">
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-baseline gap-2">
                   <span className="font-serif text-5xl text-[#171717] leading-none tabular-nums">

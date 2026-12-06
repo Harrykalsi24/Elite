@@ -57,7 +57,7 @@ function ServiceCard({
 
   return (
     <article
-      className={`group flex flex-col border-b border-[#DCD7CE] pb-8 ${colSpanClass} ${
+      className={`stagger-item group flex flex-col border-b border-[#DCD7CE] pb-8 ${colSpanClass} ${
         isCabinetFeature ? 'lg:grid lg:grid-cols-12 lg:gap-8 lg:items-center lg:pt-4' : ''
       }`}
     >
@@ -70,7 +70,7 @@ function ServiceCard({
           src={service.image}
           alt={service.imageAlt}
           loading="lazy"
-          className="w-full h-full object-cover"
+          className="img-zoom w-full h-full object-cover"
         />
       </div>
 

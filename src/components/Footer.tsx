@@ -1,25 +1,32 @@
 import { ArrowUpRight, MapPin, Phone } from 'lucide-react';
 import { BUSINESS } from '../data/business';
+import { buildHref, type AppRoute } from '../data/routes';
 import { Logo } from './Logo';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 interface FooterProps {
-  onNavigateHome: (hash?: string) => void;
+  onNavigate: (route: AppRoute, hash?: string) => void;
 }
 
-const FOOTER_LINKS = [
-  { label: 'Services', hash: '#services' },
-  { label: 'Projects', hash: '#projects' },
-  { label: 'About', hash: '#about' },
-  { label: 'FAQs', hash: '#faqs' },
-  { label: 'Contact', hash: '#contact' },
+const SERVICE_LINKS: { label: string; route: Exclude<AppRoute, 'not-found'>; path: string; hash?: string }[] = [
+  { label: 'Home', route: 'home', path: '/' },
+  { label: 'Electrical Services', route: 'home', path: '/', hash: '#services' },
+  { label: 'Custom Kitchen Cabinets', route: 'custom-cabinets', path: '/custom-cabinets' },
+  { label: 'Projects & Gallery', route: 'home', path: '/', hash: '#projects' },
 ];
 
-export function Footer({ onNavigateHome }: FooterProps) {
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, hash?: string) => {
+const EXPLORE_LINKS: { label: string; route: Exclude<AppRoute, 'not-found'>; path: string }[] = [
+  { label: 'Products & Materials', route: 'products', path: '/products' },
+  { label: 'Resources & Care', route: 'resources', path: '/resources' },
+  { label: 'About Us', route: 'about', path: '/about' },
+  { label: 'Contact & Hours', route: 'contact', path: '/contact' },
+];
+
+export function Footer({ onNavigate }: FooterProps) {
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, route: AppRoute, hash?: string) => {
     e.preventDefault();
-    onNavigateHome(hash);
+    onNavigate(route, hash);
   };
 
   return (
@@ -29,15 +36,15 @@ export function Footer({ onNavigateHome }: FooterProps) {
           {/* Business Identity */}
           <div className="md:col-span-5 space-y-5">
             <a
-              href="/"
-              onClick={(e) => handleLinkClick(e)}
+              href={buildHref('/')}
+              onClick={(e) => handleLinkClick(e, 'home')}
               aria-label={`${BUSINESS.name} — Home`}
               className="inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B18A4A] rounded-lg"
             >
               <Logo variant="light" showFullLegal />
             </a>
             <p className="text-sm text-[#A8A298] max-w-sm leading-relaxed">
-              {BUSINESS.name} — Electrical contractor serving {BUSINESS.location.city},{' '}
+              {BUSINESS.name} — Electrical contracting and custom kitchen cabinetry serving {BUSINESS.location.city},{' '}
               {BUSINESS.location.province} and surrounding communities.
             </p>
             <div className="space-y-2 pt-2 text-sm text-[#F5F2EC]">
@@ -57,17 +64,37 @@ export function Footer({ onNavigateHome }: FooterProps) {
             </div>
           </div>
 
-          {/* Navigation */}
-          <div className="md:col-span-3">
+          {/* Services & Divisions */}
+          <div className="md:col-span-2">
             <h3 className="text-xs font-medium tracking-[0.01em] text-[#8A847A]">
-              Navigation
+              Services
             </h3>
             <ul className="mt-4 space-y-2 text-sm text-[#A8A298]">
-              {FOOTER_LINKS.map((link) => (
-                <li key={link.hash}>
+              {SERVICE_LINKS.map((link) => (
+                <li key={`${link.route}-${link.hash ?? ''}`}>
                   <a
-                    href={`/${link.hash}`}
-                    onClick={(e) => handleLinkClick(e, link.hash)}
+                    href={buildHref(link.path, link.hash)}
+                    onClick={(e) => handleLinkClick(e, link.route, link.hash)}
+                    className="inline-flex items-center min-h-[36px] hover:text-[#F5F2EC] transition-colors duration-150"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Explore IA */}
+          <div className="md:col-span-2">
+            <h3 className="text-xs font-medium tracking-[0.01em] text-[#8A847A]">
+              Explore
+            </h3>
+            <ul className="mt-4 space-y-2 text-sm text-[#A8A298]">
+              {EXPLORE_LINKS.map((link) => (
+                <li key={link.route}>
+                  <a
+                    href={buildHref(link.path)}
+                    onClick={(e) => handleLinkClick(e, link.route)}
                     className="inline-flex items-center min-h-[36px] hover:text-[#F5F2EC] transition-colors duration-150"
                   >
                     {link.label}
@@ -78,7 +105,7 @@ export function Footer({ onNavigateHome }: FooterProps) {
           </div>
 
           {/* Listings & Social */}
-          <div className="md:col-span-4">
+          <div className="md:col-span-3">
             <h3 className="text-xs font-medium tracking-[0.01em] text-[#8A847A]">
               Business listings
             </h3>

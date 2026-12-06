@@ -12,25 +12,21 @@ import { QuoteModal } from './components/QuoteModal';
 import { ReviewsSection } from './components/ReviewsSection';
 import { ServicesSection } from './components/ServicesSection';
 import { TrustBar } from './components/TrustBar';
+import { AboutPage } from './components/pages/AboutPage';
+import { ContactPage } from './components/pages/ContactPage';
+import { CustomCabinetsPage } from './components/pages/CustomCabinetsPage';
+import { ProductsPage } from './components/pages/ProductsPage';
+import { ResourcesPage } from './components/pages/ResourcesPage';
 import { BUSINESS } from './data/business';
-
-const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '');
-
-function isHomePath(pathname: string) {
-  const normalized = pathname.replace(/\/$/, '') || '/';
-  return (
-    normalized === '/' ||
-    normalized === '/index.html' ||
-    (BASE_PATH !== '' && (normalized === BASE_PATH || normalized === `${BASE_PATH}/index.html`))
-  );
-}
+import { buildHref, resolveRoute, ROUTES, type AppRoute } from './data/routes';
 
 export function App() {
   const [pathname, setPathname] = useState(() => window.location.pathname);
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [selectedService, setSelectedService] = useState('');
 
-  const isNotFound = !isHomePath(pathname);
+  const currentRoute: AppRoute = resolveRoute(pathname);
+  const isNotFound = currentRoute === 'not-found';
 
   useEffect(() => {
     const handlePopState = () => {
@@ -41,39 +37,41 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    const title = isNotFound
-      ? `Page Not Found | ${BUSINESS.name}`
-      : `${BUSINESS.name} | Electrical Contractor in Airdrie, AB`;
-    document.title = title;
+    const meta = isNotFound ? null : ROUTES[currentRoute];
+    document.title = meta ? meta.title : `Page Not Found | ${BUSINESS.name}`;
 
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
       metaDesc.setAttribute(
         'content',
-        isNotFound
-          ? `The requested page was not found. Contact ${BUSINESS.name} in Airdrie, Alberta at ${BUSINESS.phone}.`
-          : `${BUSINESS.name} provides reliable residential and commercial electrical contracting services in Airdrie, Alberta and surrounding communities. Call ${BUSINESS.phone}.`
+        meta
+          ? meta.description
+          : `The requested page was not found. Contact ${BUSINESS.name} in Airdrie, Alberta at ${BUSINESS.phone}.`
       );
     }
-  }, [isNotFound]);
+  }, [currentRoute, isNotFound]);
 
   const handleOpenQuote = (serviceTitle = '') => {
     setSelectedService(serviceTitle);
     setQuoteOpen(true);
   };
 
-  const handleNavigateHome = (hash?: string) => {
-    if (!isHomePath(window.location.pathname)) {
-      window.history.pushState({}, '', hash ? `${import.meta.env.BASE_URL}${hash}` : import.meta.env.BASE_URL);
+  const handleNavigate = (route: AppRoute, hash?: string) => {
+    const targetPath = route === 'not-found' ? '/' : ROUTES[route].path;
+    const nextHref = buildHref(targetPath, hash);
+    const sameRoute = resolveRoute(window.location.pathname) === route;
+
+    if (!sameRoute) {
+      window.history.pushState({}, '', nextHref);
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const docWithVT = document as Document & { startViewTransition?: (cb: () => void) => void };
       if (!prefersReduced && typeof docWithVT.startViewTransition === 'function') {
-        docWithVT.startViewTransition(() => setPathname(import.meta.env.BASE_URL));
+        docWithVT.startViewTransition(() => setPathname(nextHref.split('#')[0]));
       } else {
-        setPathname(import.meta.env.BASE_URL);
+        setPathname(nextHref.split('#')[0]);
       }
     } else if (hash) {
-      window.history.replaceState({}, '', hash);
+      window.history.replaceState({}, '', nextHref);
     }
 
     if (hash) {
@@ -91,18 +89,20 @@ export function App() {
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F2EC] text-[#171717] overflow-x-clip">
       <Navbar
+        currentRoute={currentRoute}
         onRequestQuote={handleOpenQuote}
-        onNavigateHome={handleNavigateHome}
+        onNavigate={handleNavigate}
       />
 
       <main className="flex-1 flex flex-col">
-        {isNotFound ? (
-          <NotFoundPage onGoHome={handleNavigateHome} />
-        ) : (
+        {currentRoute === 'home' && (
           <>
             <Hero onRequestQuote={() => handleOpenQuote()} />
             <TrustBar />
-            <ServicesSection onRequestQuote={handleOpenQuote} />
+            <ServicesSection
+              onRequestQuote={handleOpenQuote}
+              onOpenCustomCabinets={() => handleNavigate('custom-cabinets')}
+            />
             <ProblemSolutionSection onRequestQuote={() => handleOpenQuote()} />
             <HowItWorksSection />
             <ProjectsSection />
@@ -111,9 +111,25 @@ export function App() {
             <FinalCtaSection onRequestQuote={() => handleOpenQuote()} />
           </>
         )}
+        {currentRoute === 'custom-cabinets' && (
+          <CustomCabinetsPage onRequestQuote={handleOpenQuote} onNavigate={handleNavigate} />
+        )}
+        {currentRoute === 'products' && (
+          <ProductsPage onRequestQuote={handleOpenQuote} onNavigate={handleNavigate} />
+        )}
+        {currentRoute === 'resources' && (
+          <ResourcesPage onRequestQuote={handleOpenQuote} onNavigate={handleNavigate} />
+        )}
+        {currentRoute === 'about' && (
+          <AboutPage onRequestQuote={handleOpenQuote} onNavigate={handleNavigate} />
+        )}
+        {currentRoute === 'contact' && <ContactPage />}
+        {currentRoute === 'not-found' && (
+          <NotFoundPage onGoHome={() => handleNavigate('home')} />
+        )}
       </main>
 
-      <Footer onNavigateHome={handleNavigateHome} />
+      <Footer onNavigate={handleNavigate} />
 
       <QuoteModal
         key={selectedService}

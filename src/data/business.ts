@@ -21,4 +21,10 @@ export const BUSINESS = {
     reviewCount: 17,
     note: '5.0/5 based on 17 reviews shown in the current Google Business listing',
   },
+  hours: [
+    { days: 'Monday – Friday', time: '8:00 AM – 5:30 PM' },
+    { days: 'Saturday', time: '9:00 AM – 2:30 PM (By appointment)' },
+    { days: 'Sunday & Statutory Holidays', time: 'Closed' },
+  ],
+  serviceAreas: ['Airdrie', 'Calgary', 'Cochrane', 'Crossfield', 'Chestermere', 'Rocky View County'],
 } as const;

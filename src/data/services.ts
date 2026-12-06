@@ -6,7 +6,8 @@ export type ServiceIconName =
   | 'lightbulb'
   | 'shield-alert'
   | 'shield-check'
-  | 'clipboard-check';
+  | 'clipboard-check'
+  | 'cabinet';
 
 export interface ServiceItem {
   id: string;
@@ -86,6 +87,19 @@ export const SERVICES: ServiceItem[] = [
     image: `${import.meta.env.BASE_URL}images/service-lighting.webp`,
     imageAlt: 'Modern brass and charcoal dimmer switch with warm recessed living room lighting',
     icon: 'lightbulb',
+    enabled: true,
+  },
+  {
+    id: 'custom-kitchen-cabinets',
+    number: '6',
+    title: 'Custom Kitchen Cabinets & Millwork',
+    scope: 'Residential & Commercial',
+    description:
+      'Bespoke kitchen cabinetry, bathroom vanities, pantries, and built-in millwork paired with coordinated electrical rough-in and integrated LED lighting.',
+    benefit: 'One team for custom cabinetry, appliance circuits, and under-cabinet lighting — zero trade handoff delays.',
+    image: `${import.meta.env.BASE_URL}images/cabinets-hero.jpg`,
+    imageAlt: 'Custom rift-cut white oak and matte charcoal kitchen cabinetry with warm under-cabinet LED lighting',
+    icon: 'cabinet',
     enabled: true,
   },
 ];

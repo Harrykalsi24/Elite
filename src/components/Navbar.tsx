@@ -1,22 +1,25 @@
 import { useEffect, useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
 import { BUSINESS } from '../data/business';
+import { buildHref, type AppRoute } from '../data/routes';
 import { Logo } from './Logo';
 
 interface NavbarProps {
+  currentRoute: AppRoute;
   onRequestQuote: (preselectedService?: string) => void;
-  onNavigateHome: (hash?: string) => void;
+  onNavigate: (route: AppRoute, hash?: string) => void;
 }
 
-const NAV_LINKS = [
-  { label: 'Services', href: '#services' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'About', href: '#about' },
-  { label: 'FAQs', href: '#faqs' },
-  { label: 'Contact', href: '#contact' },
+const NAV_LINKS: { label: string; route: Exclude<AppRoute, 'not-found'>; path: string }[] = [
+  { label: 'Home', route: 'home', path: '/' },
+  { label: 'Custom Cabinets', route: 'custom-cabinets', path: '/custom-cabinets' },
+  { label: 'Products', route: 'products', path: '/products' },
+  { label: 'Resources', route: 'resources', path: '/resources' },
+  { label: 'About', route: 'about', path: '/about' },
+  { label: 'Contact', route: 'contact', path: '/contact' },
 ];
 
-export function Navbar({ onRequestQuote, onNavigateHome }: NavbarProps) {
+export function Navbar({ currentRoute, onRequestQuote, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -28,35 +31,41 @@ export function Navbar({ onRequestQuote, onNavigateHome }: NavbarProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileOpen]);
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, hash?: string) => {
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, route: AppRoute) => {
     e.preventDefault();
     setMobileOpen(false);
-    onNavigateHome(hash);
+    onNavigate(route);
   };
 
   return (
     <header className="sticky top-0 z-40 bg-[#F5F2EC] border-b border-[#DCD7CE]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 h-20 flex items-center justify-between gap-4 sm:gap-6">
         <a
-          href="/"
-          onClick={(e) => handleLinkClick(e)}
+          href={buildHref('/')}
+          onClick={(e) => handleLinkClick(e, 'home')}
           aria-label={`${BUSINESS.name} — Home`}
           className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B18A4A] rounded-lg shrink-0"
         >
           <Logo variant="dark" />
         </a>
 
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Primary Navigation">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={`/${link.href}`}
-              onClick={(e) => handleLinkClick(e, link.href)}
-              className="link-underline text-sm font-medium text-[#5E554A] hover:text-[#171717] transition-colors duration-150"
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav className="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
+          {NAV_LINKS.map((link) => {
+            const isActive = currentRoute === link.route;
+            return (
+              <a
+                key={link.route}
+                href={buildHref(link.path)}
+                onClick={(e) => handleLinkClick(e, link.route)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`link-underline text-sm font-medium transition-colors duration-150 ${
+                  isActive ? 'text-[#171717]' : 'text-[#5E554A] hover:text-[#171717]'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="hidden lg:flex items-center gap-6">
@@ -99,16 +108,22 @@ export function Navbar({ onRequestQuote, onNavigateHome }: NavbarProps) {
         >
           <div className="px-4 sm:px-6 py-4 space-y-4">
             <nav className="flex flex-col space-y-1" aria-label="Mobile Navigation">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={`/${link.href}`}
-                  onClick={(e) => handleLinkClick(e, link.href)}
-                  className="text-base font-medium text-[#171717] py-2 min-h-[44px] flex items-center hover:text-[#5E554A] transition-colors duration-150"
-                >
-                  {link.label}
-                </a>
-              ))}
+              {NAV_LINKS.map((link) => {
+                const isActive = currentRoute === link.route;
+                return (
+                  <a
+                    key={link.route}
+                    href={buildHref(link.path)}
+                    onClick={(e) => handleLinkClick(e, link.route)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`text-base font-medium py-2 min-h-[44px] flex items-center transition-colors duration-150 ${
+                      isActive ? 'text-[#B18A4A]' : 'text-[#171717] hover:text-[#5E554A]'
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
             </nav>
             <div className="pt-4 border-t border-[#DCD7CE] flex flex-col gap-3">
               <a

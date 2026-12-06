@@ -1,16 +1,24 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowUpRight, CheckCircle2, Clock, Copy, Check, MapPin, Phone } from 'lucide-react';
 import { BUSINESS } from '../../data/business';
 import { SERVICES } from '../../data/services';
+import { loadUserPreferences, saveUserPreferences } from '../../utils/session';
 
 export function ContactPage() {
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [service, setService] = useState('Custom Kitchen Cabinets & Millwork');
-  const [details, setDetails] = useState('');
+  const saved = loadUserPreferences().contactDraft;
+  const [name, setName] = useState(saved.name);
+  const [phone, setPhone] = useState(saved.phone);
+  const [service, setService] = useState(saved.service);
+  const [details, setDetails] = useState(saved.details);
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    saveUserPreferences({
+      contactDraft: { name, phone, service, details },
+    });
+  }, [name, phone, service, details]);
 
   const activeServices = SERVICES.filter((s) => s.enabled);
 

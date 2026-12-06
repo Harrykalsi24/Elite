@@ -70,6 +70,9 @@ export function CustomCabinetsPage({ onRequestQuote, onNavigate }: CustomCabinet
               <img
                 src={`${import.meta.env.BASE_URL}images/cabinets-hero.jpg`}
                 alt="Custom rift-cut white oak and matte charcoal kitchen cabinetry with stone island and warm under-cabinet LED lighting"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
                 className="img-zoom w-full h-full object-cover"
               />
             </div>

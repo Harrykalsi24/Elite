@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { AlertCircle, Check, CheckCircle2, Copy, Phone, X } from 'lucide-react';
 import { BUSINESS } from '../data/business';
 import { SERVICES } from '../data/services';
+import { loadUserPreferences, saveUserPreferences } from '../utils/session';
 
 interface QuoteModalProps {
   isOpen: boolean;
@@ -15,15 +16,22 @@ interface FormErrors {
 }
 
 export function QuoteModal({ isOpen, initialService = '', onClose }: QuoteModalProps) {
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [propertyType, setPropertyType] = useState<'Residential' | 'Commercial'>('Residential');
-  const [service, setService] = useState(initialService);
-  const [details, setDetails] = useState('');
+  const savedDraft = loadUserPreferences().quoteDraft;
+  const [name, setName] = useState(savedDraft.name);
+  const [phone, setPhone] = useState(savedDraft.phone);
+  const [propertyType, setPropertyType] = useState<'Residential' | 'Commercial'>(savedDraft.propertyType);
+  const [service, setService] = useState(initialService || savedDraft.service);
+  const [details, setDetails] = useState(savedDraft.details);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState('');
+
+  useEffect(() => {
+    saveUserPreferences({
+      quoteDraft: { name, phone, propertyType, service, details },
+    });
+  }, [name, phone, propertyType, service, details]);
 
   useEffect(() => {
     if (!isOpen) return;

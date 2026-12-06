@@ -8,6 +8,7 @@ interface NavbarProps {
   currentRoute: AppRoute;
   onRequestQuote: (preselectedService?: string) => void;
   onNavigate: (route: AppRoute, hash?: string) => void;
+  onPrefetch?: (route: AppRoute) => void;
 }
 
 const NAV_LINKS: { label: string; route: Exclude<AppRoute, 'not-found'>; path: string }[] = [
@@ -19,7 +20,7 @@ const NAV_LINKS: { label: string; route: Exclude<AppRoute, 'not-found'>; path: s
   { label: 'Contact', route: 'contact', path: '/contact' },
 ];
 
-export function Navbar({ currentRoute, onRequestQuote, onNavigate }: NavbarProps) {
+export function Navbar({ currentRoute, onRequestQuote, onNavigate, onPrefetch }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -57,6 +58,8 @@ export function Navbar({ currentRoute, onRequestQuote, onNavigate }: NavbarProps
                 key={link.route}
                 href={buildHref(link.path)}
                 onClick={(e) => handleLinkClick(e, link.route)}
+                onMouseEnter={() => onPrefetch?.(link.route)}
+                onFocus={() => onPrefetch?.(link.route)}
                 aria-current={isActive ? 'page' : undefined}
                 className={`link-underline text-sm font-medium transition-colors duration-150 ${
                   isActive ? 'text-[#171717]' : 'text-[#5E554A] hover:text-[#171717]'

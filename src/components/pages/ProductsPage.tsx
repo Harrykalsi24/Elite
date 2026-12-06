@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, Check, Layers, Plug, SlidersHorizontal } from 'lucide-react';
 import { PRODUCT_CATALOGUE, type MaterialOption } from '../../data/cabinetry';
 import type { AppRoute } from '../../data/routes';
+import { loadUserPreferences, saveUserPreferences } from '../../utils/session';
 
 interface ProductsPageProps {
   onRequestQuote: (preselectedService?: string) => void;
@@ -18,7 +19,12 @@ const FILTER_TABS: { id: CategoryFilter; label: string }[] = [
 ];
 
 export function ProductsPage({ onRequestQuote, onNavigate }: ProductsPageProps) {
-  const [activeFilter, setActiveFilter] = useState<CategoryFilter>('all');
+  const [activeFilter, setActiveFilter] = useState<CategoryFilter>(() => loadUserPreferences().productsFilter);
+
+  const handleSelectFilter = (filter: CategoryFilter) => {
+    setActiveFilter(filter);
+    saveUserPreferences({ productsFilter: filter });
+  };
 
   const items =
     activeFilter === 'all'
@@ -63,7 +69,7 @@ export function ProductsPage({ onRequestQuote, onNavigate }: ProductsPageProps) 
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setActiveFilter(tab.id)}
+                onClick={() => handleSelectFilter(tab.id)}
                 className={`px-4 py-2.5 min-h-11 rounded-lg text-sm font-medium border transition-colors cursor-pointer ${
                   active
                     ? 'bg-[#171717] text-[#F5F2EC] border-[#171717]'

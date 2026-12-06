@@ -53,6 +53,8 @@ export function Hero({ onRequestQuote }: HeroProps) {
               alt="Electrician carefully completing a residential electrical panel installation"
               className="w-full h-full object-cover object-center"
               loading="eager"
+              decoding="async"
+              fetchPriority="high"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#101010]/45 via-transparent to-transparent pointer-events-none" />
 

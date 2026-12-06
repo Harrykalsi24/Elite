@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { SERVICES, type ServiceIconName, type ServiceItem } from '../data/services';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { loadUserPreferences, saveUserPreferences } from '../utils/session';
 import { MobileCollapsibleRegion, MobileExpandButton } from './MobileExpandToggle';
 
 interface ServicesSectionProps {
@@ -130,7 +131,7 @@ function ServiceCard({
 }
 
 export function ServicesSection({ onRequestQuote, onOpenCustomCabinets }: ServicesSectionProps) {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(() => loadUserPreferences().expandedServices);
   const sectionRef = useScrollReveal<HTMLDivElement>();
   const activeServices = SERVICES.filter((service) => service.enabled);
   const initialServices = activeServices.slice(0, INITIAL_MOBILE_COUNT);
@@ -190,7 +191,11 @@ export function ServicesSection({ onRequestQuote, onOpenCustomCabinets }: Servic
         {extraServices.length > 0 && (
           <MobileExpandButton
             expanded={expanded}
-            onToggle={() => setExpanded((prev) => !prev)}
+            onToggle={() => {
+              const next = !expanded;
+              setExpanded(next);
+              saveUserPreferences({ expandedServices: next });
+            }}
             controlsId="services-more"
             hiddenCount={extraServices.length}
             breakpoint="md"

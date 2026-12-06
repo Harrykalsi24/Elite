@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronDown, Phone } from 'lucide-react';
 import { BUSINESS } from '../data/business';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { loadUserPreferences, saveUserPreferences } from '../utils/session';
 import { MobileCollapsibleRegion, MobileExpandButton } from './MobileExpandToggle';
 
 interface FaqSectionProps {
@@ -39,9 +40,14 @@ const FAQS = [
 const INITIAL_MOBILE_FAQS = 3;
 
 export function FaqSection({ onRequestQuote }: FaqSectionProps) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(() => loadUserPreferences().openFaqIndex);
   const [expanded, setExpanded] = useState(false);
   const sectionRef = useScrollReveal<HTMLDivElement>();
+
+  const handleToggleFaq = (nextIndex: number | null) => {
+    setOpenIndex(nextIndex);
+    saveUserPreferences({ openFaqIndex: nextIndex });
+  };
 
   const initialFaqs = FAQS.slice(0, INITIAL_MOBILE_FAQS);
   const extraFaqs = FAQS.slice(INITIAL_MOBILE_FAQS);
@@ -52,7 +58,7 @@ export function FaqSection({ onRequestQuote }: FaqSectionProps) {
       <div key={faq.question} className="stagger-item py-1">
         <button
           type="button"
-          onClick={() => setOpenIndex(isOpen ? null : index)}
+          onClick={() => handleToggleFaq(isOpen ? null : index)}
           aria-expanded={isOpen}
           className="w-full py-6 flex items-center justify-between gap-6 text-left cursor-pointer group"
         >

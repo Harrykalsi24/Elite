@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { loadUserPreferences, saveUserPreferences } from '../utils/session';
 import { MobileCollapsibleRegion, MobileExpandButton } from './MobileExpandToggle';
 
 const GALLERY_ITEMS = [
@@ -77,7 +78,7 @@ function ProjectCard({ item }: { item: (typeof GALLERY_ITEMS)[number] }) {
 }
 
 export function ProjectsSection() {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(() => loadUserPreferences().expandedProjects);
   const sectionRef = useScrollReveal<HTMLDivElement>();
   const initialItems = GALLERY_ITEMS.slice(0, INITIAL_MOBILE_PROJECTS);
   const extraItems = GALLERY_ITEMS.slice(INITIAL_MOBILE_PROJECTS);
@@ -124,7 +125,11 @@ export function ProjectsSection() {
         {extraItems.length > 0 && (
           <MobileExpandButton
             expanded={expanded}
-            onToggle={() => setExpanded((prev) => !prev)}
+            onToggle={() => {
+              const next = !expanded;
+              setExpanded(next);
+              saveUserPreferences({ expandedProjects: next });
+            }}
             controlsId="projects-more"
             hiddenCount={extraItems.length}
             breakpoint="lg"

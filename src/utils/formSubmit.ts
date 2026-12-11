@@ -16,7 +16,7 @@ export interface FormSubmitResult {
 
 const FORMSUBMIT_ENDPOINT =
   (import.meta.env.VITE_FORMSUBMIT_ENDPOINT as string | undefined) ||
-  'https://formsubmit.co/el/lapipi';
+  'https://formsubmit.co/4c9a78606a011626c768bdf7ec0d6fda';
 
 export function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
